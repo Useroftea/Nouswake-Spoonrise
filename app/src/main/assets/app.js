@@ -350,8 +350,11 @@ Object.assign(ACT,{
   theme(x){change(()=>{S.theme=x;});},
   askAlert(){if(native)native.askAlert();},battery(){if(native)native.battery();},
   fetchTimes(){if(!native)return toast('The app checks this on the phone');toast('Asking for a newer timetable');native.fetchTimes();},
-  backup(){const t=JSON.stringify(S);if(native)native.save('qawmah-'+today()+'.json',t);else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='qawmah-'+today()+'.json';a.click();}},
-  restore(){if(native)return native.load();const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>restored(await i.files[0].text());i.click();}
+  backup(){const t=JSON.stringify(S);if(native)return native.save('qawmah-'+today()+'.json',t);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it into a note to keep it.')).catch(()=>sheet(`<h2>Your copy</h2><label class="f">Select all of it and copy<textarea readonly>${esc(t)}</textarea></label>${btn('Close','shut')}`));},
+  restore(){sheet(`<h2>Restore a copy</h2><p class="soft">This replaces what is here now.</p><label class="f">Paste your copy<textarea id="paste"></textarea></label>${btn('Restore the pasted copy','pasted','','main')}${btn('Choose a file','file')}`);},
+  pasted(){const t=$('#paste').value.trim();if(!t)return toast('Paste your copy first');closeSheet();restored(t);},
+  file(){closeSheet();if(native)return native.load();const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>restored(await i.files[0].text());i.click();}
 });
 for(const k of ['azan','iqama','day'])ACT['alert:'+k]=()=>{change(()=>{S.alerts[k]=!S.alerts[k];});syncAlerts();};
 

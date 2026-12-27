@@ -149,6 +149,8 @@ with sync_playwright() as pw:
     assert p.evaluate('JSON.stringify(S)') == copy
     p.evaluate("t=>{localStorage.clear();S=FRESH();restored(t)}", copy)
     assert p.evaluate('S.days["2026-12-28"].salah.fajr') == 'jamaah'
+    do(p, 'open', 'settings'); do(p, 'restore'); p.fill('#paste', copy); do(p, 'pasted')
+    assert p.evaluate('S.days["2026-12-28"].salah.dhuhr') == 'alone'
     assert p.evaluate('goodTable(TIMETABLE)&&!goodTable({...TIMETABLE,zones:TIMETABLE.zones.slice(1)})')
     p.context.close()
 
