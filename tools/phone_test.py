@@ -31,13 +31,14 @@ def dump():
     return unescape(adb('exec-out', 'cat', '/sdcard/u.xml').decode('utf8', 'replace'))
 
 
-def tap(text, tries=8):
+def tap(text, tries=8, menu=False):
     for _ in range(tries):
         page = dump()
         if "isn't responding" in page and text != 'Close app':
             tap('Close app', 2)  # an emulator helper, not this app
             continue
-        for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', page):
+        nodes = list(re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', page))
+        for m in reversed(nodes) if menu else nodes:  # the menu bar comes last, on top of the page
             t, a, b, c, d = (m[1] + ' ' + m[2]), *map(int, m.groups()[2:])
             if text in t and c > a and d > b:
                 sh('input', 'tap', str((a + c) // 2), str((b + d) // 2))
@@ -72,13 +73,13 @@ assert len(plan) > 300, len(plan)
 print(len(plan), 'alerts planned, first:', plan[0]['title'])
 assert PK in sh('dumpsys', 'alarm'), 'no alarm was set'
 
-tap('Salah'); pic('3-salah')
-tap('Exercise'); time.sleep(4); pic('4-exercise')
-tap('Food'); time.sleep(1); pic('5-food'); tap('How to make it'); pic('6-meal'); tap('I ate this')
+tap('Salah', menu=True); pic('3-salah')
+tap('Exercise', menu=True); time.sleep(4); pic('4-exercise')
+tap('Food', menu=True); time.sleep(1); pic('5-food'); tap('How to make it'); pic('6-meal'); tap('I ate this')
 sh('am', 'force-stop', PK)
 sh('am', 'start', '-W', '-n', PK + '/.MainActivity'); time.sleep(6)
 assert 'Begin week 1' not in dump(), 'the start was forgotten'
-tap('Food'); time.sleep(1); tap('How to make it'); time.sleep(1)
+tap('Food', menu=True); time.sleep(1); tap('How to make it'); time.sleep(1)
 state = sh('run-as', PK, 'ls', '-R', f'/data/data/{PK}/app_webview')
 assert 'leveldb' in state, 'nothing was saved'
 sh('input', 'keyevent', '4'); time.sleep(1)
