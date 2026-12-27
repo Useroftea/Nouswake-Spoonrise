@@ -8,7 +8,7 @@ Android 8 or newer. It works offline, has no account, and keeps everything on th
 
 ## Install
 
-On your Android phone, open [the newest release](https://github.com/Useroftea/Nouswake-Qawmah/releases/latest), download the `.apk` file, open it and allow the install.
+On your Android phone, tap **[Download Qawmah](https://github.com/Useroftea/Nouswake-Qawmah/raw/main/download/Qawmah.apk)**, open the file and allow the install. Version 1.0.0.
 
 ## In the app
 
@@ -51,7 +51,7 @@ bash gradlew assembleDebug                 # needs JDK 17 and Android SDK 35
 python3 tools/phone_test.py app/build/outputs/apk/debug/app-debug.apk pictures
 ```
 
-The Android workflow does all of this and keeps the newest **unsigned** build on the `builds` branch. The signing key is not in this repository. For a signed build, set `QAWMAH_KEYSTORE` and `QAWMAH_KEY_PASSWORD`, then run `bash gradlew assembleRelease`. Raise `versionCode` each time and always use the same key, or phones will refuse the update.
+The Android workflow does all of this and keeps the newest **unsigned** build on the `builds` branch. The signing key is not in this repository. For a signed build, set `QAWMAH_KEYSTORE` and `QAWMAH_KEY_PASSWORD`, then run `bash gradlew assembleRelease`. Copy the signed file to `download/Qawmah.apk`. Raise `versionCode` each time and always use the same key, or phones will refuse the update.
 
 ## Credits
 
