@@ -138,3 +138,4 @@ label.f{display:block;margin-top:14px;font-weight:560}.f input,.f select,.f text
 @media(max-width:350px){.pad>.scroll,#hits>.scroll{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
 .nogap .row>*+*,.nogap .fr>*+*,.nogap .search>*+*,.nogap .duo2>*+*,.nogap .legend>div>*+*,.nogap .note>*+*,.nogap .nowcard .grow+*{margin-left:12px}.nogap .btn>svg+*,.nogap .brand>*+*,.nogap .diet>*+*,.nogap .step>*+*,.nogap .pm>*+*,.nogap .ph>*+*,.nogap .top>*+*,.nogap .scroll>*+*,.nogap .what>*+*{margin-left:8px}.nogap .wrapc>*{margin:0 8px 8px 0!important}
 .nogap .btn>svg{margin-right:8px}.nogap .rise svg{margin-right:6px}.nogap .cols div+div{margin-left:8px}.nogap .nowcard .acts{margin-top:14px}.nogap .nowcard .acts>*+*{margin-left:10px}.nogap .keys span{margin-right:12px}.nogap .keys i{margin-right:6px}.nogap .water>*+*,.nogap .sleepc>*+*{margin-top:9px}.nogap .note .btn{margin-top:10px}
+.stepw .foot{padding-bottom:calc(20px + var(--bottom))}

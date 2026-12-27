@@ -1,5 +1,5 @@
 LK
-Fish cutlets|s|b|friedfish 70,potato 50,onion 10,chilli 3
+Fish cutlets|s|p|friedfish 70,potato 50,onion 10,chilli 3
 Fish rolls|s|d|pastry 70,fish 50,potato 40,onion 15,oil 6
 Isso vadai|s|f|lentil 110,shrimp 35,onion 15,chilli 4,oil 10
 Pineapple with chilli|s|b|pineapple 180,chilli 4
@@ -928,7 +928,6 @@ Boiled eggs and toast|b|p|egg 100,wwbread 64,tomato 60
 Yoghurt, fruit and oats|b|b|yoghurt 180,berries 60,banana 60,oatsdry 25,honey 8
 Overnight oats|b|b|oatsdry 50,milk 150,chia 10,strawberry 70
 Cereal with milk|b|b|oatsdry 40,milk 200,banana 80
-Fruit salad|bs|r|apple 60,orange 60,banana 50,grapes 50,melon 60
 Banana smoothie|bs|c|banana 110,milk 200,oatsdry 15,honey 6
 Green smoothie|bs|c|spinach 40,banana 90,apple 70,water 150
 Hummus and vegetables|s|b|hummus 70,carrot 60,cucumber 60,pepper 40

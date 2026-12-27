@@ -22,6 +22,7 @@ const has=new Set(ING.map(x=>x[0])),D={};let cc='',n=0;
 for(const line of fs.readFileSync(path.join(root,'content/dishes.txt'),'utf8').split('\n')){
   if(!line)continue;if(/^[A-Z]{2}$/.test(line)){cc=line;D[cc]=D[cc]||[];continue;}
   const [name,slots,form,mix]=line.split('|');for(const p of mix.split(','))if(!has.has(p.split(' ')[0]))fail('unknown ingredient '+p+' in '+name);
+  if(D[cc].some(x=>x.startsWith(name+'|')))fail('twice in '+cc+': '+name);
   D[cc].push([name,slots,form,mix].join('|'));n++;
 }
 fs.writeFileSync(out('foods.js'),'/* made by tools/build_data.js from content/ */\nconst ING_ROWS='+JSON.stringify(ING).replace(/\],\[/g,'],\n[')+';\nconst DISH_ROWS={\n'+Object.entries(D).map(([k,v])=>k+':'+JSON.stringify(v.join('\n'))).join(',\n')+'};\n');

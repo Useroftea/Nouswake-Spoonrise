@@ -16,7 +16,7 @@ If you had Qawmah 1.0, this installs over it and keeps your saved days.
 
 - **Today**: a sky that follows the real sun in your city, a countdown to the next meal, an idea of what to eat, and one timeline for the day. Water and sleep.
 - **My food**: what you ate, meal by meal, drawn on one plate. Energy, protein, fibre, vegetables and fruit. The numbers can be hidden.
-- **World**: 731 dishes from 213 places, including every United Nations member, and almost 5,000 single foods. Search works with the names people use at home: brinjal, eggplant or aubergine.
+- **World**: 730 dishes from 213 places, including every United Nations member, and almost 5,000 single foods. Search works with the names people use at home: brinjal, eggplant or aubergine.
 - **Mix**: put any ingredients together, watch the plate and the numbers change, save it and eat it. Any dish can be opened and changed. *Surprise me* invents a new one.
 - **Diets and allergies**: halal-friendly, vegetarian, vegan, fish only, and twelve things to leave out.
 - **Your place**: 1,979 cities in 236 countries and places, with their own time zone and summer time. 12 or 24 hours, grams or ounces, kcal or kJ.
