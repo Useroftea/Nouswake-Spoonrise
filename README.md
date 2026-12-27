@@ -29,7 +29,7 @@ The app is a small Java shell around offline web screens. If you want to be able
 | `app/src/main/java/io/nouswake/qawmah/Alerts.java` | Exact alerts, one after another, also after a restart |
 | `tools/timetable.py` | Reads ACJU's PDFs and checks them |
 
-**Prayer times** come from the [ACJU timetable](https://www.acju.lk/prayer-times/), 366 days for each zone, stored as minutes after midnight in `data/timetable.json`. They are inside the app, so they are right without internet. A workflow reads ACJU's page every Monday, and the app asks this repository for a newer table once a day. That needs the repository to be public; until then the app uses the table it was built with.
+**Prayer times** come from the [ACJU timetable](https://www.acju.lk/prayer-times/), 366 days for each zone, stored as minutes after midnight in `data/timetable.json`. They are inside the app, so they are right without internet. A workflow reads ACJU's page every Monday, and the app asks this repository for a newer table once a day. Without internet it uses the table it was built with.
 
 **Iqama** is not published by ACJU. Each masjid sets its own, so the app starts with common gaps that people change to match theirs.
 
