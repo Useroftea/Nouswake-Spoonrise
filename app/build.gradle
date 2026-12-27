@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.nouswake.qawmah'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.nouswake.qawmah'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        // where the app looks for a newer ACJU timetable
+        resValue 'string', 'timetable', 'https://raw.githubusercontent.com/Useroftea/Nouswake-Qawmah/main/data/timetable.json'
+    }
+    signingConfigs {
+        if (System.getenv('QAWMAH_KEYSTORE')) {
+            family {
+                storeFile file(System.getenv('QAWMAH_KEYSTORE'))
+                storePassword System.getenv('QAWMAH_KEY_PASSWORD')
+                keyAlias 'qawmah'
+                keyPassword System.getenv('QAWMAH_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { if (System.getenv('QAWMAH_KEYSTORE')) signingConfig signingConfigs.family }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress += 'woff2' }
+    lint { abortOnError false }
+}
