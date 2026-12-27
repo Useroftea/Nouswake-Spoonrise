@@ -78,7 +78,10 @@ print(len(plan), 'alerts planned, first:', plan[0]['title'])
 assert PK in sh('dumpsys', 'alarm'), 'no alarm was set'
 
 tap('World', menu=True); time.sleep(2); pic('3-world')
-tap('Mix', menu=True); tap('Surprise me'); time.sleep(1); pic('4-mix'); tap('I ate this')
+tap('Mix', menu=True); tap('Surprise me'); time.sleep(1); pic('4-mix')
+for _ in range(3):
+    sh('input', 'swipe', '500', '1500', '500', '500', '300')
+time.sleep(1); pic('4-mix-end'); tap('I ate this')
 tap('My food', menu=True); time.sleep(1); pic('5-food')
 assert 'Your plate today' in dump(), 'the mixture was not added'
 sh('am', 'force-stop', PK)

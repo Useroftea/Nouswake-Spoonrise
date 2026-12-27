@@ -60,11 +60,12 @@ function items(k=today()){                                      // the whole day
 }
 function todayScreen(){
   const k=today(),d=day(k),m=nowMin(),a=items(k),l=ringSet(k),hours=sleepHours(d),here=a.findIndex(b=>b.start>m),first=here<0?a.length:here,from=showPast?0:Math.max(0,first-2),pz=phoneZone();
-  const want=mealsNow().find(x=>!eaten(x.id).length&&toMin(x.at)+75>m),sg=want&&idea(want,k),pl=plants();
+  let want=mealsNow().find(x=>!eaten(x.id).length&&toMin(x.at)+75>m),wk=k;if(!want){wk=addDays(k,1);want=mealsNow().find(x=>!eaten(x.id,wk).length);}
+  const sg=want&&idea(want,wk),pl=plants();
   return hero()+`<div class="pad">
   ${newer?`<section class="card note" ${col('food')}><span class="grow"><b>Spoonrise ${esc(newer.name)} is ready</b><br><span class="soft small">${esc(newer.note||'')}</span></span>${btn('Update','getUpdate','','main')}</section>`:''}
   ${Math.abs(offset(Date.now(),pz)-offset(Date.now()))>=30&&!S.stay?`<section class="card note" ${col('care')}><span class="grow"><b>Are you travelling?</b><br><span class="soft small">Your phone’s clock differs from ${esc(S.place.city)}.</span></span>${btn('Change place','open','place','main')}<button class="hit" data-do="stay" aria-label="Keep ${esc(S.place.city)}">${icon('x')}</button></section>`:''}
-  ${sg?`<section class="card nowcard" ${col('food')}><div class="grow"><span class="chipline">An idea for your ${esc(want.n.toLowerCase())}</span><h2>${esc(sg.n)}</h2><p class="soft">${sg.cc==='WW'?'Made in many countries':nameOfPlace(sg.cc)}${S.numbers?', '+energyText(valOf(sg.x)[0]):''}</p></div><button class="picbig" data-do="open" data-x="thing|${esc(sg.key)}" aria-label="See ${esc(sg.n)}">${drawThing(sg)}</button><div class="acts">${btn(icon('check')+'I ate this','eatIdea',want.id+'|'+sg.key,'main')}${btn(icon('shuffle')+'Another','another',want.id+'|'+k)}</div></section>`:''}
+  ${sg?`<section class="card nowcard" ${col('food')}><div class="grow"><span class="chipline">${wk===k?'An idea for your':'Tomorrow’s'} ${esc(want.n.toLowerCase())}</span><h2>${esc(sg.n)}</h2><p class="soft">${sg.cc==='WW'?'Made in many countries':nameOfPlace(sg.cc)}${S.numbers?', '+energyText(valOf(sg.x)[0]):''}</p></div><button class="picbig" data-do="open" data-x="thing|${esc(sg.key)}" aria-label="See ${esc(sg.n)}">${drawThing(sg)}</button><div class="acts">${wk===k?btn(icon('check')+'I ate this','eatIdea',want.id+'|'+sg.key,'main'):btn(icon('plus')+'Plan it','eatOn',want.id+'|'+wk+'|'+sg.key,'main')}${btn(icon('shuffle')+'Another','another',want.id+'|'+wk)}</div></section>`:''}
   <section class="card duo2">${rings(l)}<div class="legend">${l.map(([n,c,,t])=>`<div ${col(c)}><i></i><span>${n}<b class="num">${t}</b></span></div>`).join('')}</div></section>
   ${S.pray.on?prayStrip():''}
   ${sec('Your day','<button data-do="open" data-x="times">Edit</button>')}
@@ -110,7 +111,7 @@ function results(){
 }
 function browse(){
   const cc=S.place.cc,home=DISHES.filter(d=>d.cc===cc&&allowed(d.x)),r=region||(COUNTRY.get(cc)||{}).r||'Asia',l=COUNTRIES.filter(c=>c[2]===r&&DISH_ROWS[c[0]]);
-  return `${home.length?sec(`From ${esc(nameOfPlace(cc))}`)+grid(home.slice(0,6).map(d=>d.key),false)+(home.length>6?`<div style="margin-top:12px">${btn(`All ${home.length}`,'open','country|'+cc)}</div>`:''):''}
+  return `${home.length?sec(`From ${/^(United|Dominican Rep|Central African|DR |Netherlands|Philippines|Maldives|Bahamas|Gambia|Comoros|Seychelles|Republic|Czech Rep|Vatican)|Islands$/.test(nameOfPlace(cc))?'the ':''}${esc(nameOfPlace(cc))}`)+grid(home.slice(0,6).map(d=>d.key),false)+(home.length>6?`<div style="margin-top:12px">${btn(`All ${home.length}`,'open','country|'+cc)}</div>`:''):''}
   ${sec('Around the world')}<div class="scroll">${REGIONS.map(x=>chip(x===r,x,'region',x)).join('')}</div>
   <div class="tiles c3">${l.map(([c,n])=>{const d=DISHES.find(z=>z.cc===c&&allowed(z.x)),k=countDishes(c);return d?`<div class="tile"><button data-do="open" data-x="country|${c}">${later(d.key)}<b>${esc(n)}</b><small>${k} ${k===1?'dish':'dishes'}</small></button></div>`:'';}).join('')}</div>
   <div style="margin-top:14px">${btn('Dishes made in many countries','open','country|WW')}</div>`;
@@ -238,6 +239,9 @@ PAGES.welcome=()=>{
   if(step===1)return `<div class="pad stepw" ${col('food')}><p class="soft">1 of 2</p><h1>What do you eat?</h1>${dietPart()}<div class="two foot">${btn('Back','step','0')}${btn('Next','step','2','main')}</div></div>`;
   return `<div class="pad stepw" ${col('food')}><p class="soft">2 of 2</p><h1>When do you eat?</h1><div class="card list" style="margin-top:16px">${mealsNow().map(m=>`<label class="row"><span class="grow">${esc(m.n)}</span><input type="time" class="in1 tm" data-meal="${m.id}" value="${m.at}"></label>`).join('')}</div><div class="card list" style="margin-top:12px">${sw('Show nutrition numbers',S.numbers,'numbers','Energy, protein and fibre')}${sw('Show Muslim prayer times',S.pray.on,'pray')}</div><div class="two foot">${btn('Back','step','1')}${btn('Start','begin','','main')}</div></div>`;
 };
+
+/* Android phones that were never updated have a browser without gaps in rows; they get margins instead */
+{const e=document.createElement('div');e.style.cssText='display:flex;flex-direction:column;gap:9px;position:absolute';e.innerHTML='<i></i><i></i>';document.body.append(e);if(e.scrollHeight<9)document.documentElement.classList.add('nogap');e.remove();}
 
 /* ---------- drawing ---------- */
 const SCREENS={today:todayScreen,food:foodScreen,world:worldScreen,mix:mixScreen};
