@@ -81,7 +81,8 @@ tap('World', menu=True); time.sleep(2); pic('3-world')
 tap('Mix', menu=True); tap('Surprise me'); time.sleep(1); pic('4-mix')
 for _ in range(12):
     sh('input', 'swipe', '500', '1400', '500', '1050', '700'); time.sleep(1)
-    if re.search(r'text="[^"]*I ate this', dump()):
+    m = re.search(r'text="[^"]*I ate this[^>]*?bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', dump())  # parts below the screen are listed without a height
+    if m and int(m[2]) - int(m[1]) > 60:
         break
 sh('input', 'swipe', '500', '1400', '500', '1050', '700')
 time.sleep(1); pic('4-mix-end'); tap('I ate this')
