@@ -4,7 +4,7 @@
 @font-face{font-family:Naskh;src:url(fonts/scheherazade-new-arabic-700-normal.woff2);font-weight:700}
 :root{--bg:#EDF2F5;--card:#fff;--ink:#0F2235;--soft:#52677A;--line:#D9E2E9;--fill:#E4ECF1;
  --salah:#0A6786;--body:#B5472A;--food:#2B7348;--learn:#5748AE;--care:#38597D;--sleep:#38597D;--work:#5B6470;--family:#9A5A12;
- --on:#fff;--shadow:0 1px 2px #0f22350d,0 6px 20px #0f22350a;--top:0px;--bottom:0px;color-scheme:light}
+ --on:#fff;--shadow:0 1px 2px #0f22350d,0 6px 20px #0f22350a;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 :root.dark{--bg:#0A1521;--card:#132231;--ink:#E9F1F7;--soft:#9DB1C2;--line:#22364A;--fill:#1C2F41;
  --salah:#5CBBDB;--body:#F0906F;--food:#6FC48D;--learn:#A99CF2;--care:#8DB3DC;--sleep:#8DB3DC;--work:#A5B1BE;--family:#E3A75B;
  --on:#0A1521;--shadow:none;color-scheme:dark}
