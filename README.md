@@ -8,7 +8,7 @@ A food diary and meal planner that works anywhere in the world without internet.
 
 ## Install
 
-On your Android phone, tap **[Download Spoonrise](https://github.com/Useroftea/Nouswake-Qawmah/raw/main/download/Spoonrise.apk)**, open the file and allow the install. Version 2.0.0.
+On your Android phone, tap **[Download Spoonrise](https://github.com/Useroftea/Nouswake-Spoonrise/raw/main/download/Spoonrise.apk)**, open the file and allow the install. Version 2.0.1.
 
 If you had Qawmah 1.0, this installs over it and keeps your saved days.
 

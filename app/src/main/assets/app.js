@@ -17,7 +17,7 @@ const TABS=[['today','Today','sun'],['food','My food','food'],['world','World','
 const HOW={jamaah:['In jamaah','Prayed with the congregation'],alone:['On time','Prayed on my own, in its time'],late:['Late','Prayed after its time'],missed:['Not prayed','To make up']};
 const FORMS={p:'Plate',b:'Bowl',r:'One pan',n:'Noodles',f:'Flat',w:'Wrap',k:'Skewers',d:'Dumplings',s:'Slice',c:'Drink'};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const APP={code:200,name:'2.0.0'};
+const APP={code:201,name:'2.0.1'};
 
 let tab='today',page=null,pageArg='',foodDay=today(),prayDay=today(),find='',region='',into=null,newer=null,showPast=false;
 /* into: which meal of which day the next food goes to */

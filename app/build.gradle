@@ -6,12 +6,12 @@ android {
         applicationId 'io.nouswake.qawmah'
         minSdk 26
         targetSdk 35
-        versionCode 200
-        versionName '2.0.0'
+        versionCode 201
+        versionName '2.0.1'
         // where the app looks for a newer ACJU timetable and a newer version of itself
-        resValue 'string', 'timetable', 'https://raw.githubusercontent.com/Useroftea/Nouswake-Qawmah/main/data/timetable.json'
-        resValue 'string', 'latest', 'https://raw.githubusercontent.com/Useroftea/Nouswake-Qawmah/main/data/latest.json'
-        resValue 'string', 'download', 'https://github.com/Useroftea/Nouswake-Qawmah/raw/main/download/Spoonrise.apk'
+        resValue 'string', 'timetable', 'https://raw.githubusercontent.com/Useroftea/Nouswake-Spoonrise/main/data/timetable.json'
+        resValue 'string', 'latest', 'https://raw.githubusercontent.com/Useroftea/Nouswake-Spoonrise/main/data/latest.json'
+        resValue 'string', 'download', 'https://github.com/Useroftea/Nouswake-Spoonrise/raw/main/download/Spoonrise.apk'
     }
     signingConfigs {
         if (System.getenv('QAWMAH_KEYSTORE')) {
