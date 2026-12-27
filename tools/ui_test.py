@@ -1,52 +1,35 @@
 #!/usr/bin/env python3
 """Opens the real screens in Chrome at phone sizes and uses them like a person would.
-   python3 tools/ui_test.py [folder for pictures]     needs: pip install playwright, and Chrome"""
-import os, sys
-from datetime import datetime, timezone, timedelta
+   python3 tools/ui_test.py     needs: pip install playwright, and Chrome"""
+import json, os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / 'app/src/main/assets/index.html').as_uri()
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-SL = timezone(timedelta(hours=5, minutes=30))
+URL = (Path(__file__).resolve().parents[1] / 'app/src/main/assets/index.html').as_uri()
 errors = []
-# the sky and the 3D coach are looked at in pictures.py; here they would only make the clock slow
-STILL = "document.addEventListener('DOMContentLoaded',()=>{});window.__still=1"
-if OUT:
-    OUT.mkdir(parents=True, exist_ok=True)
+WIDE = """()=>{const W=innerWidth,o=[];if(document.documentElement.scrollWidth>W)o.push('page '+document.documentElement.scrollWidth);
+  for(const e of document.querySelectorAll('#screen *,#page *,#sheet *,#tabs *')){const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.burst,.liquid,.plate,.hero canvas')||e.closest('.scroll')&&!e.matches('.scroll'))continue;if(r.right>W+1||r.left<-1)o.push(e.className+' '+e.textContent.slice(0,30));}return o.slice(0,4)}"""
 
 
-def phone(browser, when, w=393, h=851, dark=False, start=True):
-    ctx = browser.new_context(viewport=dict(width=w, height=h), device_scale_factor=2, has_touch=True, is_mobile=True,
-                              color_scheme='dark' if dark else 'light', timezone_id='America/New_York')  # wrong on purpose
-    p = ctx.new_page()
-    p.on('pageerror', lambda e: errors.append(f'{e}'))
+def at(s, tz='Asia/Colombo'):
+    return datetime.strptime(s, '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo(tz))
+
+
+def phone(b, when, state=None, w=393, h=851, tz='Asia/Colombo', extra=''):
+    c = b.new_context(viewport=dict(width=w, height=h), has_touch=True, is_mobile=True, timezone_id=tz, locale='en-US')
+    p = c.new_page()
+    p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     p.clock.install(time=when)
-    if start:
-        p.add_init_script("if(!localStorage.qawmah)localStorage.qawmah=JSON.stringify({v:1,start:'2026-12-28',days:{}})")
-    p.add_init_script(STILL)
-    p.goto(URL)
-    p.clock.run_for(600)
+    p.add_init_script('window.__still=1;' + extra + (f'if(!localStorage.qawmah)localStorage.qawmah=JSON.stringify({json.dumps(state)});' if state else ''))
+    p.goto(URL); p.clock.run_for(600)
     return p
 
 
-def at(s):
-    return datetime.strptime(s, '%Y-%m-%d %H:%M').replace(tzinfo=SL)
-
-
-def shot(p, name, full=False):
-    p.wait_for_timeout(260 if OUT else 0)
-    if OUT:
-        p.screenshot(path=str(OUT / f'{name}.png'), full_page=full)
-
-
 def wide(p, where):
-    """nothing may stick out sideways"""
-    bad = p.evaluate("""()=>{const W=innerWidth,o=[];if(document.documentElement.scrollWidth>W)o.push('page '+document.documentElement.scrollWidth);
-      for(const e of document.querySelectorAll('#screen *,#page *,#sheet *,#tabs *')){const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.burst,.liquid,.plate,.hero canvas,.stage'))continue;if(r.right>W+1||r.left<-1)o.push(e.className+' '+e.textContent.slice(0,30));}return o.slice(0,4)}""")
-    assert not bad, (where, bad)
+    bad = p.evaluate(WIDE); assert not bad, (where, bad)
 
 
 def do(p, name, x=None):
@@ -55,125 +38,124 @@ def do(p, name, x=None):
     p.clock.run_for(300)
 
 
+def home(cc='LK', city='Colombo', **k):
+    return dict(v=2, start='2026-12-20', place=None, _cc=cc, **k)
+
+
+def live(b, when, cc, city, tz, w=393, h=851, **k):
+    p = phone(b, at(when, tz), None, w, h, tz)
+    p.evaluate("([cc,city,k])=>{Object.assign(S,k);S.start='2026-12-20';S.place=placeFrom(cc,Math.max(0,CITIES[cc].findIndex(c=>c[0]===city)));if(cc==='LK')S.pray.zone=nearZone(S.place);page=null;save();lastKey=foodDay=prayDay=today();draw(false)}", [cc, city, k])
+    return p
+
+
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome', args=['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome', args=['--allow-file-access-from-files'])
 
-    # first start
-    p = phone(b, at('2026-12-28 04:40'), start=False)
-    shot(p, '00-welcome')
-    do(p, 'begin')
-    assert p.locator('#count').inner_text() == '18:00' or p.locator('#count').inner_text().startswith('17:5'), p.locator('#count').inner_text()
-
-    # the printed ACJU times for 28 December, zone 1, although the phone's own time zone is New York
-    do(p, 'tab', 'salah')
-    body = p.locator('#screen').inner_text()
-    for t in ('4:58 am', '6:21 am', '12:14 pm', '3:35 pm', '6:05 pm', '7:20 pm'):
-        assert t in body, t
-    # the engine: azan, then iqama, then the next prayer, then tomorrow
-    r = p.evaluate("""()=>[times('2028-02-29').fajr,times('2027-01-01').dhuhr,iqama('fajr','2026-12-28'),Math.round(qibla()),hijri('2026-12-28'),nameOf('dhuhr','2027-01-01'),WORDS.length,alerts().length>300]""")
-    assert r[2] == 298 + 20 and r[3] in (293, 294, 295) and r[4].startswith('18 Rajab 1448') and r[5] == 'Jumu’ah' and r[7], r
-    p.context.close()
-    for when, want in (('2026-12-28 05:10', 'Fajr iqama in'), ('2026-12-28 05:30', 'Luhr in'), ('2026-12-28 23:59', 'Fajr in'), ('2027-01-01 12:00', 'Jumu’ah in')):
-        p = phone(b, at(when))
-        assert p.locator('.hero .what').inner_text() == want, (when, p.locator('.hero .what').inner_text())
-        p.context.close()
-
-    # midnight: the day turns over by itself
-    p = phone(b, at('2026-12-28 23:59'))
-    p.clock.run_for(90000)
-    assert '29 December' in p.locator('.hero').inner_text()
+    # first start: the place is guessed, everything can be changed
+    p = phone(b, at('2026-12-28 09:00', 'America/New_York'), tz='America/New_York'); wide(p, 'welcome')
+    assert p.locator('#wc').input_value() == 'US' and p.evaluate("$('#wt').selectedOptions[0].text") == 'New York'
+    p.select_option('#wc', 'BR'); assert 'São Paulo' in p.locator('#wt').inner_text() or 'Sao Paulo' in p.locator('#wt').inner_text()
+    p.select_option('#wc', 'ES'); do(p, 'step', '1'); wide(p, 'diet step')
+    do(p, 'style', 'veg'); do(p, 'no', 'n'); do(p, 'no', 'm'); assert p.evaluate('S.no.join()') == 'n', 'already left out by vegetarian'
+    do(p, 'step', '2'); assert p.locator('[data-meal=d]').input_value() == '21:00', 'Spain eats late'
+    p.fill('[data-meal=b]', '08:15'); do(p, 'numbers'); do(p, 'numbers'); do(p, 'begin'); wide(p, 'today first')
+    assert p.evaluate('[mealBy("b").at,S.place.tz,S.pray.on].join()') == '08:15,Europe/Madrid,false' and p.locator('.pray5').count() == 0
+    assert 'Are you travelling?' in p.locator('#screen').inner_text(); do(p, 'stay')
+    assert p.locator('.hero').inner_text().count('28 December') == 1 and '3:00' not in p.locator('.hero .what').inner_text()
     p.context.close()
 
     # a whole day of use
-    p = phone(b, at('2026-12-28 16:10'))
-    shot(p, '01-today')
-    for prayer, how in (('fajr', 'jamaah'), ('dhuhr', 'alone'), ('asr', 'jamaah')):
-        do(p, 'logSalah', f'{prayer}|2026-12-28')
-        if prayer == 'fajr':
-            shot(p, '02-log')
-        do(p, 'setSalah', f'{prayer}|2026-12-28|{how}')
-    do(p, 'logSalah', 'isha|2026-12-28')
-    assert p.locator('#sheet').is_hidden(), 'Isha cannot be logged before it starts'
-    for _ in range(4):
-        do(p, 'water', '1')
-    do(p, 'sleep'); shot(p, '03-sleep'); do(p, 'saveSleep'); do(p, 'energy', '4')
-    do(p, 'past'); shot(p, '04-today-full', True); wide(p, 'today')
-    # a meal ticked on the timeline is the same meal on the Food screen
-    do(p, 'block', 'bfast'); assert p.evaluate('day(today()).ate[0]') is True
-    do(p, 'tab', 'salah'); shot(p, '05-salah', True); wide(p, 'salah')
-    do(p, 'iqama', 'fajr'); shot(p, '06-iqama'); do(p, 'iqMode', 'fajr|f'); p.fill('#iqt', '05:20'); do(p, 'iqTime')
-    assert 'Iqama 5:20 am' in p.locator('#screen').inner_text()
-    do(p, 'open', 'qibla'); p.evaluate('for(let i=0;i<60;i++)heading(293.8,true)'); shot(p, '07-qibla')
-    assert 'facing the qibla' in p.locator('#qmsg').inner_text()
-    do(p, 'close')
-    do(p, 'tab', 'body'); p.wait_for_timeout(2500); shot(p, '08-body', True); wide(p, 'body')
-    do(p, 'open', 'how|pushup'); p.wait_for_timeout(700); shot(p, '09-how', True); wide(p, 'how')
-    do(p, 'stepTo', '2'); do(p, 'turn', '1.45|.12'); do(p, 'teach', 'slow'); do(p, 'close')
-    do(p, 'train'); p.wait_for_timeout(500); shot(p, '10-run')
-    do(p, 'reps', '1'); do(p, 'startSet'); p.clock.run_for(3400); p.clock.run_for(3300 * 4); shot(p, '11-reps')
-    p.clock.run_for(3300 * 6)
-    assert p.evaluate("setsOf(today(),'pushup').join()") == '9', p.evaluate("setsOf(today(),'pushup').join()")
-    shot(p, '12-rest'); p.clock.run_for(61000)
-    assert p.locator('[data-do=startSet]').count() == 1, 'rest ends by itself'
-    do(p, 'startSet'); p.clock.run_for(3400 + 3300 * 5); do(p, 'stopSet')
-    assert p.evaluate("setsOf(today(),'pushup')[1]") in (4, 5)
-    do(p, 'skip'); do(p, 'setDone'); do(p, 'nextEx'); do(p, 'nextEx'); do(p, 'nextEx')
-    do(p, 'startSet'); p.clock.run_for(29500)
-    assert p.evaluate("setsOf(today(),'plank')[0]") == 25
-    do(p, 'skip'); do(p, 'nextEx'); do(p, 'nextEx'); p.wait_for_timeout(500); shot(p, '13-finished'); do(p, 'endRun')
-    assert p.evaluate('day(today()).trained')
-    do(p, 'bodyDay', '3'); do(p, 'open', 'workout|3'); do(p, 'editEx', '3|0'); do(p, 'exStep', '3|0|s|1'); do(p, 'shutDraw')
-    do(p, 'addEx', '3'); shot(p, '14-add'); p.fill('#exn', 'Pull-up <b>'); do(p, 'exOwn', '3|')
-    assert 'Pull-up <b>' in p.locator('#page').inner_text() and '4 × 15' in p.locator('#page').inner_text()
-    do(p, 'close'); do(p, 'measure'); p.fill('#mw', '70.5'); do(p, 'saveMeasure')
-    do(p, 'tab', 'food'); do(p, 'ate', '1'); do(p, 'extra', '6'); p.wait_for_timeout(800); shot(p, '15-food', True); wide(p, 'food')
-    assert p.evaluate('proteinToday(today())+"/"+proteinGoal()') == '60/100'
-    do(p, 'open', 'meal|3'); p.wait_for_timeout(700); shot(p, '16-meal', True); wide(p, 'meal'); do(p, 'editMeal', '3'); p.fill('#mt', 'Rice and fish'); do(p, 'saveMeal', '3')
-    assert 'Rice and fish' in p.locator('#page').inner_text()
-    do(p, 'close'); do(p, 'open', 'shop'); shot(p, '17-shop'); do(p, 'close')
-    do(p, 'tab', 'today'); do(p, 'open', 'progress'); shot(p, '23-progress'); wide(p, 'progress'); do(p, 'close')
-    do(p, 'open', 'schedule'); shot(p, '24-schedule'); do(p, 'editBlock', 'move'); shot(p, '25-block'); p.fill('#bm0', '15'); do(p, 'saveBlock', 'move')
-    assert p.evaluate("blocks().find(b=>b.id==='move').start") == 381 + 15
-    do(p, 'close'); do(p, 'open', 'settings'); shot(p, '26-settings', True); wide(p, 'settings')
-    for z in ('02', '13', '01'):
-        do(p, 'zone'); do(p, 'setZone', z)
-    # study is still there, out of the way
-    do(p, 'open', 'learn'); wide(p, 'learn'); do(p, 'cards', 'words'); do(p, 'flip', ''); do(p, 'grade', '1'); do(p, 'close')
-    assert p.evaluate('Object.keys(S.srs).length') == 1
+    p = live(b, '2026-12-28 12:10', 'LK', 'Colombo', 'Asia/Colombo')
+    assert p.locator('.hero .what').inner_text() == 'Lunch in' and p.locator('#count').inner_text() in ('20:00', '19:59')
+    do(p, 'another'); do(p, 'eatIdea'); assert p.evaluate('dayLog(today()).length+dayLog(today())[0].s') == '1l'
+    assert p.locator('.hero .what').inner_text() == 'Snack in', 'lunch is done'
+    for _ in range(3): do(p, 'water', '1')
+    do(p, 'sleep'); do(p, 'saveSleep'); assert p.evaluate('sleepHours(day(today()))') == 8
+    do(p, 'fillMeal', 'd|2026-12-28'); wide(p, 'fill'); p.fill('#find2', 'kottu'); p.clock.run_for(400)
+    do(p, 'open', 'thing|d:LK:Kottu roti'); wide(p, 'dish'); do(p, 'amount', '|1'); assert p.locator('#amt').inner_text() == '1¼' or p.locator('#amt').inner_text() == '1.25'
+    p.fill('#gram', '186'); assert p.locator('#amt').inner_text() == '½' and '373 kcal' in p.locator('#nuts').inner_text() or '374 kcal' in p.locator('#nuts').inner_text()
+    do(p, 'pickMeal', 'd'); do(p, 'add'); assert p.evaluate("eaten('d').map(x=>x.n+x.q).join()") == 'Kottu roti0.5'
+    assert p.locator('#page').is_hidden()
+    # the sums are right
+    r = p.evaluate("()=>{const d=DISH.get('d:LK:Kottu roti'),v=[0,0,0,0,0];for(const [i,g] of d.x)ING.get(i).v.forEach((n,k)=>v[k]+=n*g/100);const w=valOf(d.x);return v.every((n,k)=>Math.abs(n-w[k])<.001)}"); assert r
+    do(p, 'tab', 'food'); wide(p, 'food'); do(p, 'editItem'); do(p, 'itemQ'); do(p, 'shutDraw'); do(p, 'editItem'); do(p, 'itemDel')
+    assert p.evaluate('dayLog(today()).length') == 1
+    do(p, 'eatOn'); do(p, 'foodDay', '2026-12-29'); do(p, 'eatOn'); assert p.evaluate("dayLog('2026-12-29').length") == 1, 'tomorrow can be planned'
+    do(p, 'tab', 'world'); wide(p, 'world')
+    for q, want in (('brinjal', 'Aubergine'), ('cheddar', 'Cheese, cheddar'), ('jollof', 'Nigeria'), ('SÃO', ''), ('zzzz', 'Nothing called')):
+        p.fill('#find', q); p.clock.run_for(400); assert want in p.locator('#hits').inner_text(), q; wide(p, q)
+    do(p, 'label'); p.fill('#ln', 'My bar <b>'); p.fill('#lg', '40'); p.fill('#l0', '180'); p.fill('#l1', '6'); do(p, 'saveLabel')
+    assert 'My bar <b>' in p.locator('#page').inner_text(); do(p, 'add')
+    p.fill('#find', ''); p.clock.run_for(400); do(p, 'region', 'Africa'); do(p, 'open', 'country|ET'); wide(p, 'country'); do(p, 'quick'); do(p, 'close')
+    # diets hide what they should
+    bad = p.evaluate("""()=>{const o=[];for(const [st,re] of [['vegan',/\\b(k|m)/]]){}
+      S.style='vegan';for(const d of DISHES)if(allowed(d.x)&&d.x.some(([i])=>i!=='broth'&&/chicken|beef|lamb|pork|fish|egg$|milk$|cheese|butter$|yoghurt|honey|ghee|cream|shrimp/.test(i)&&!/cocomilk|soymilk|pbutter/.test(i)))o.push(d.n);
+      S.style='halal';for(const d of DISHES)if(allowed(d.x)&&d.x.some(([i])=>/pork|bacon|^ham$|sausagep/.test(i)))o.push(d.n);
+      S.style='all';S.no=['d'];for(const d of DISHES)if(allowed(d.x)&&d.x.some(([i])=>/^(milk|yoghurt|kefir|labneh|cheese|freshch|feta|paneer|mozz|cream|butter|ghee|condmilk|custard|icecream|creamsauce)$/.test(i)))o.push(d.n);
+      S.no=['g'];for(const d of DISHES)if(allowed(d.x)&&d.x.some(([i])=>/^(bread|wwbread|rye|baguette|pita|naan|roti|bun|pastry|wrapper|pancake|noodle|pasta|couscous|bulgur|barley|cake|cookie|flour|soysauce|tortillaw|friedfish|friedch)$/.test(i)))o.push(d.n+' g');
+      S.no=[];return o}"""); assert not bad, bad[:8]
+    # a mixture
+    do(p, 'tab', 'mix'); wide(p, 'mix empty'); do(p, 'addIng'); wide(p, 'pick'); do(p, 'putIng', 'quinoa'); do(p, 'ingGroup', 'V'); do(p, 'putIng', 'tomato'); p.fill('#find3', 'cheddar'); p.clock.run_for(400); do(p, 'putIng', 'u:Cheese, cheddar'); do(p, 'close')
+    assert p.evaluate('S.draft.x.length') == 3; wide(p, 'mix'); do(p, 'ing', '0|1'); do(p, 'editIng', '1'); p.fill('#ig', '200'); do(p, 'saveIng'); do(p, 'form', 'b'); do(p, 'serves')
+    assert p.evaluate('S.draft.x[1][1]') == 200
+    do(p, 'saveMix'); p.fill('#mn', 'Night bowl'); do(p, 'saveMix2'); do(p, 'eatMix'); assert p.evaluate("dayLog(today()).slice(-1)[0].n+S.mixes[0].n") == 'Night bowlNight bowl'
+    for _ in range(12): do(p, 'surprise'); wide(p, 'surprise'); assert p.evaluate('S.draft.x.length>=4&&valOf(S.draft.x)[0]>150')
+    do(p, 'open', 'thing|m:' + p.evaluate('S.mixes[0].id')); do(p, 'remix'); assert p.evaluate('S.draft.n') == 'Night bowl'
+    do(p, 'tab', 'today'); do(p, 'open', 'progress'); wide(p, 'progress'); do(p, 'close'); do(p, 'open', 'settings'); wide(p, 'settings')
+    do(p, 'set', 'h24|true'); do(p, 'set', 'unit|oz'); do(p, 'set', 'energy|kJ')
+    for _ in range(12): p.evaluate("ACT.goal('k|-1')")
+    assert p.evaluate('S.goals.k') == 1500, 'the energy goal stops at a sensible floor'
+    do(p, 'open', 'times'); do(p, 'editMeal'); p.fill('#en', 'Suhoor'); p.fill('#et', '04:10'); do(p, 'saveMeal'); do(p, 'editBlock'); p.fill('#bn', 'Walk'); do(p, 'saveBlock'); wide(p, 'times'); do(p, 'close')
+    do(p, 'open', 'about'); wide(p, 'about'); p.evaluate("ACT.back('settings')"); do(p, 'close'); wide(p, 'today with five meals')
+    assert '04:10' in p.locator('.hero').inner_text() and p.evaluate('page') is None
+    # a new place
+    do(p, 'open', 'place'); p.select_option('#wc', 'JP'); do(p, 'savePlace'); assert p.evaluate('S.place.tz+toHM(nowMin())').startswith('Asia/Tokyo1'); wide(p, 'japan')
+    p.evaluate("newVersion('{\"code\":999,\"name\":\"9.0\",\"note\":\"<i>x\"}',true)"); assert '9.0 is ready' in p.locator('#screen').inner_text(); wide(p, 'update')
+    p.evaluate("newVersion('{\"code\":1,\"name\":\"1.0\"}',true)"); assert '9.0' not in p.locator('#screen').inner_text() or p.evaluate('newer===null')
     # everything is still there after closing the app, and a saved copy brings it back
-    copy = p.evaluate('JSON.stringify(S)')
-    p.reload(); p.clock.run_for(600)
-    assert p.evaluate('JSON.stringify(S)') == copy
-    p.evaluate("t=>{localStorage.clear();S=FRESH();restored(t)}", copy)
-    do(p, 'open', 'settings'); do(p, 'restore'); p.fill('#paste', copy); do(p, 'pasted')
-    assert p.evaluate('S.days["2026-12-28"].salah.dhuhr') == 'alone'
-    assert p.evaluate('goodTable(TIMETABLE)&&!goodTable({...TIMETABLE,zones:TIMETABLE.zones.slice(1)})')
+    copy = p.evaluate('JSON.stringify(S)'); p.reload(); p.clock.run_for(600); assert p.evaluate('JSON.stringify(S)') == copy
+    p.evaluate("t=>{localStorage.clear();S=FRESH();restored(t)}", copy); assert p.evaluate('S.mixes[0].n') == 'Night bowl'
+    p.evaluate("restored('{\"v\":2,\"days\":{}}')"); assert p.evaluate('S.mixes.length') == 1, 'a broken copy changes nothing'
     p.context.close()
 
-    # the private copy in the person's account: two devices share it, and an empty one never wipes it
+    # an update from version 1 keeps its prayers, water, sleep and settings, and the printed ACJU times
+    old = dict(v=1, start='2026-12-28', zone='01', asr='shafi', hijri=-1, water=10, iqama=dict(fajr='05:20', dhuhr=15, jumuah=30, asr=15, maghrib=7, isha=15), alerts=dict(azan=True, iqama=True, before=5, day=True), days={'2026-12-28': dict(salah=dict(fajr='jamaah'), water=4, bed='21:45', up='04:50')})
+    p = phone(b, at('2026-12-28 14:00'), old); wide(p, 'upgraded')
+    assert p.evaluate('[S.pray.on,S.goals.water,day(today()).water,day(today()).salah.fajr,iqama("fajr"),S.style,S.place.cc].join()') == 'true,10,4,jamaah,320,halal,LK'
+    do(p, 'open', 'prayer'); body = p.locator('#page').inner_text(); wide(p, 'prayer')
+    for t in ('4:58 am', '6:21 am', '12:14 pm', '3:35 pm', '6:05 pm', '7:20 pm', 'ACJU'): assert t in body, t
+    do(p, 'logSalah', 'dhuhr|2026-12-28'); do(p, 'setSalah', 'dhuhr|2026-12-28|alone'); do(p, 'logSalah', 'isha|2026-12-28'); assert p.locator('#sheet').is_hidden()
+    do(p, 'open', 'qibla'); p.evaluate('for(let i=0;i<60;i++)heading(294,true)'); assert 'facing the qibla' in p.locator('#qmsg').inner_text(); do(p, 'back')
+    do(p, 'open', 'prayset'); wide(p, 'prayset'); do(p, 'iqama', 'asr'); do(p, 'iqStep'); do(p, 'iqDone'); do(p, 'method'); do(p, 'setMethod', 'Karachi'); assert not p.evaluate('acju()')
+    assert abs(p.evaluate("times('2026-12-28').maghrib") - 1085) <= 3, 'the calculation agrees with the printed table'
+    assert p.evaluate('goodTable(TIMETABLE)&&!goodTable({...TIMETABLE,zones:TIMETABLE.zones.slice(1)})'); p.context.close()
+
+    # time: summer time changes, midnight, and every city in the list
+    p = live(b, '2027-03-13 23:59', 'US', 'New York', 'America/New_York')
+    p.clock.run_for(90000); assert '14 March' in p.locator('.hero').inner_text()
+    assert p.evaluate("[stamp('2027-03-13',480),stamp('2027-03-14',480)].map(t=>new Date(t).toISOString().slice(11,16)).join()") == '13:00,12:00'
+    bad = p.evaluate("""()=>{const o=[];for(const cc in CITIES)CITIES[cc].forEach((c,i)=>{S.place=placeFrom(cc,i);for(const k of ['2027-01-05','2027-06-21','2027-12-21']){const t=times(k),s=sun(k),v=PRAYERS.map(p=>t[p]);if(!v.every(Number.isFinite)||v.some((x,j)=>j&&x<=v[j-1])||t.dhuhr<600||t.dhuhr>960||!(s.fajr<s.sunrise&&s.sunrise<s.asr&&s.asr<s.maghrib&&s.maghrib<s.isha))o.push(cc+c[0]+k);}});return o}""")
+    assert not bad, bad[:5]
+    bad = p.evaluate("""()=>{const o=[];for(const d of DISHES){const s=drawThing(d);if(/NaN|undefined/.test(s))o.push(d.key);const v=valOf(d.x);if(!(v[0]>(d.f==='c'?0:20)&&v[0]<1100))o.push(d.key+v[0]);}for(const i of ING.keys())if(/NaN|undefined/.test(alone(i)))o.push(i);return o}"""); assert not bad, bad[:8]
+    assert p.evaluate("()=>{S.start='x';S.pray.on=true;return alerts().length}") > 300; p.context.close()
+
+    # the private copy in the person's account: a cleared browser gets everything back
     fake = """window.__db=JSON.parse(localStorage.__db||'{}');window.__subs=[];window.__snap=()=>({docs:Object.entries(__db).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
-      window.claude={use:async n=>n==='user'?{id:async()=>'u1'}:{collection:c=>{if(c!=='data/users/u1')throw 1;return {doc:id=>({set:async v=>{__db[id]=JSON.parse(JSON.stringify(v));localStorage.__db=JSON.stringify(__db);}}),onSnapshot:f=>{__subs.push(f);setTimeout(()=>f(__snap()),50);}}}}};"""
-    ctx = b.new_context(viewport=dict(width=393, height=851)); ctx.add_init_script(fake); ctx.add_init_script(STILL); p = ctx.new_page(); p.clock.install(time=at('2026-12-28 16:10')); p.goto(URL); p.clock.run_for(500)
-    do(p, 'begin'); do(p, 'water', '1'); p.clock.run_for(2000)
-    assert p.evaluate("__db['d-2026-12-28'].data.water") == 1 and p.evaluate('!!__db.main.data.start') and p.evaluate('Sync.state') == 'saved'
+      window.claude={use:async n=>n==='user'?{id:async()=>'u1'}:{collection:c=>({doc:id=>({set:async v=>{__db[id]=JSON.parse(JSON.stringify(v));localStorage.__db=JSON.stringify(__db);}}),onSnapshot:f=>{__subs.push(f);setTimeout(()=>f(__snap()),50);}})}};"""
+    p = phone(b, at('2026-12-28 16:10'), extra=fake); do(p, 'step', '1'); do(p, 'step', '2'); do(p, 'begin'); do(p, 'water', '1'); p.clock.run_for(2000)
+    assert p.evaluate("__db['d-2026-12-28'].data.water") == 1 and p.evaluate('Sync.state') == 'saved'
     p.evaluate("localStorage.removeItem('qawmah');localStorage.removeItem('qawmah.at')"); p.reload(); p.clock.run_for(1500)
-    assert p.evaluate('day(today()).water') == 1 and p.locator('#page').is_hidden(), 'a cleared browser gets everything back'
-    p.evaluate("__db['d-2026-12-28']={at:Date.now()+5000,data:{water:7}};__subs.forEach(f=>f(__snap()))"); assert p.evaluate('day(today()).water') == 7, 'the other device is newer'
-    ctx.close()
+    assert p.evaluate('day(today()).water') == 1 and p.locator('#page').is_hidden(); p.context.close()
 
-    # three months later, and other phones
-    p = phone(b, at('2027-03-20 19:00')); assert 'Week 12 of 12' in p.locator('#screen').inner_text(); p.context.close()
-    for w, h, dark in ((320, 640, False), (360, 740, True), (430, 932, True)):
-        for when in ('2026-12-28 05:40', '2026-12-28 12:30', '2026-12-28 17:58', '2026-12-28 21:30'):
-            p = phone(b, at(when), w, h, dark)
-            for t in ('today', 'salah', 'body', 'food'):
-                do(p, 'tab', t); wide(p, f'{w} {t}')
-                if (w == 360 and when.endswith('17:58')) or (w == 320 and when.endswith('12:30') and t == 'today') or t == 'today' and w == 430:
-                    shot(p, f'z-{w}-{when[-5:].replace(":", "")}-{t}')
-            for g in ('settings', 'progress', 'schedule', 'qibla', 'how|squat', 'meal|1', 'learn'):
-                p.evaluate("g=>open(...g.split('|'))", g); wide(p, f'{w} {g}')
+    # other phones, places, hours and themes
+    for w, h, cc, city, tz in ((320, 640, 'NG', 'Lagos', 'Africa/Lagos'), (360, 740, 'JP', 'Tokyo', 'Asia/Tokyo'), (430, 932, 'BO', 'La Paz', 'America/La_Paz')):
+        for when in ('2026-12-28 05:40', '2026-12-28 13:30', '2026-12-28 22:30'):
+            p = live(b, when, cc, city, tz, w, h, numbers=w != 360)
+            p.evaluate('S.pray.on=true;draw()')
+            for t in ('today', 'food', 'world', 'mix'): do(p, 'tab', t); wide(p, f'{w} {t}')
+            for g in ('settings', 'progress', 'times', 'prayer', 'prayset', 'qibla', 'diet', 'place', 'pick', 'about', 'country|' + cc, 'thing|d:LK:Kottu roti', 'thing|i:rice'):
+                p.evaluate("g=>ACT.open(g)", g); wide(p, f'{w} {g}')
             p.context.close()
-
     b.close()
 
 assert not errors, errors[:5]

@@ -9,7 +9,6 @@ import android.hardware.*;
 import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
-import android.speech.tts.TextToSpeech;
 import android.view.*;
 import android.webkit.*;
 import java.io.*;
@@ -23,8 +22,8 @@ public final class MainActivity extends Activity implements SensorEventListener 
     private static final Map<String,String> TYPES=Map.of("html","text/html","css","text/css","js","text/javascript","woff2","font/woff2");
     private static final int SAVE=1,LOAD=2,ASK=3;
     private WebView web;
-    private TextToSpeech tts;
-    private boolean voice,compass;
+    private boolean compass;
+    private float lat,lon;                     // the chosen city, for the compass
     private String copy;                       // the data waiting to be written to a file
     private long turned;
 
@@ -43,7 +42,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         web.setVerticalScrollBarEnabled(false);
         WebSettings s=web.getSettings();
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);          // the person's plan and log
+        s.setDomStorageEnabled(true);          // the person's food and settings
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setBlockNetworkLoads(true);          // the screens themselves never go online
@@ -74,7 +73,6 @@ public final class MainActivity extends Activity implements SensorEventListener 
         setContentView(frame);
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::goBack);
         web.loadUrl("https://"+HOST+"/index.html");
-        tts=new TextToSpeech(this,status->voice=status==TextToSpeech.SUCCESS);
     }
     /** Files come only from inside the app. Anything else gets an empty answer. */
     private WebResourceResponse serve(Uri u){
@@ -111,8 +109,8 @@ public final class MainActivity extends Activity implements SensorEventListener 
         float[] m=new float[9],o=new float[3];
         SensorManager.getRotationMatrixFromVector(m,e.values);
         SensorManager.getOrientation(m,o);
-        // from magnetic north to true north, measured for the middle of Sri Lanka
-        float bend=new GeomagneticField(7.5f,80.5f,100,System.currentTimeMillis()).getDeclination();
+        // from magnetic north to true north, which is different in every place
+        float bend=new GeomagneticField(lat,lon,100,System.currentTimeMillis()).getDeclination();
         double deg=(Math.toDegrees(o[0])+bend+360)%360;
         js("heading("+String.format(Locale.US,"%.1f",deg)+","+(trust>=SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM)+")");
     }
@@ -136,16 +134,20 @@ public final class MainActivity extends Activity implements SensorEventListener 
         return out.toString("UTF-8");
     }
 
-    /* ---------- a newer ACJU timetable ---------- */
-    private void check(boolean quiet){new Thread(()->{
-        String found="";
+    /* ---------- a newer version of the app, and a newer ACJU timetable ---------- */
+    private String fetch(int address){
         try{
-            java.net.HttpURLConnection c=(java.net.HttpURLConnection)new java.net.URL(getString(R.string.timetable)).openConnection();
+            java.net.HttpURLConnection c=(java.net.HttpURLConnection)new java.net.URL(getString(address)).openConnection();
             c.setConnectTimeout(8000);c.setReadTimeout(15000);
+            String found="";
             if(c.getResponseCode()==200)try(InputStream in=c.getInputStream()){found=read(in,1_000_000);}
             c.disconnect();
-        }catch(Exception e){found="";}
-        js((quiet?"quietTimes(":"newTimes(")+JSONObject.quote(found)+")");
+            return found;
+        }catch(Exception e){return "";}
+    }
+    private void check(boolean quiet){new Thread(()->{
+        js("newVersion("+JSONObject.quote(fetch(R.string.latest))+","+quiet+")");
+        js((quiet?"quietTimes(":"newTimes(")+JSONObject.quote(fetch(R.string.timetable))+")");
     }).start();}
     private void quietCheck(){                 // by itself, at most once a day
         SharedPreferences p=Alerts.box(this);long now=System.currentTimeMillis();
@@ -154,15 +156,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
     }
 
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] r){super.onRequestPermissionsResult(code,p,r);js("alertsChanged()");}
-    @Override protected void onPause(){super.onPause();if(tts!=null)tts.stop();compass(false);}
+    @Override protected void onPause(){super.onPause();compass(false);}
     @Override protected void onResume(){super.onResume();js("window.draw&&draw()");}
     @Override protected void onDestroy(){
-        if(tts!=null)tts.shutdown();
         if(web!=null){web.destroy();web=null;}
         super.onDestroy();
     }
 
-    /** Everything the screens can ask for. In app.js these are native.schedule(…), native.speak(…) and so on. */
+    /** Everything the screens can ask for. In app.js these are native.schedule(…), native.update() and so on. */
     final class Bridge {
         @JavascriptInterface public String version(){
             try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "";}
@@ -180,15 +181,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         });}
         /** Some phones put apps to sleep; this opens the page where battery limits can be lifted. */
         @JavascriptInterface public void battery(){runOnUiThread(()->startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()))));}
-        @JavascriptInterface public void compass(boolean on){runOnUiThread(()->MainActivity.this.compass(on));}
-        @JavascriptInterface public void speak(String text){runOnUiThread(()->{
-            Locale found=null;
-            if(voice)for(Locale l:new Locale[]{new Locale("ar"),new Locale("ar","SA"),new Locale("ar","EG")})
-                if(tts.isLanguageAvailable(l)>=TextToSpeech.LANG_AVAILABLE){found=l;break;}
-            if(found==null){js("noVoice()");return;}
-            tts.setLanguage(found);tts.setSpeechRate(.8f);
-            tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"word");
-        });}
+        @JavascriptInterface public void compass(boolean on,double a,double b){runOnUiThread(()->{lat=(float)a;lon=(float)b;MainActivity.this.compass(on);});}
         @JavascriptInterface public void buzz(int ms){
             Vibrator v=getSystemService(Vibrator.class);
             if(v!=null&&v.hasVibrator())v.vibrate(VibrationEffect.createOneShot(Math.max(1,Math.min(ms,200)),VibrationEffect.DEFAULT_AMPLITUDE));
@@ -199,6 +192,10 @@ public final class MainActivity extends Activity implements SensorEventListener 
         });}
         @JavascriptInterface public void load(){runOnUiThread(()->pick(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),LOAD));}
         @JavascriptInterface public void fetchTimes(){check(false);}
+        /** Opens the download in the browser. The address is fixed in build.gradle. */
+        @JavascriptInterface public void update(){runOnUiThread(()->{
+            try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(getString(R.string.download))));}catch(ActivityNotFoundException e){js("toast('This phone has no browser')");}
+        });}
         @JavascriptInterface public void awake(boolean on){runOnUiThread(()->{
             if(on)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

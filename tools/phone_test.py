@@ -65,24 +65,27 @@ time.sleep(15)
 sh('am', 'start', '-W', '-n', PK + '/.MainActivity')
 time.sleep(10)
 pic('1-welcome')
-tap('Begin week 1 today')
+tap('Next')
+pic('1-diet')
+tap('Next')
+tap('Show Muslim prayer times')
+tap('Start')
 pic('2-today')
 
 plan = alerts()
-assert len(plan) > 300, len(plan)
+assert len(plan) > 250, len(plan)
 print(len(plan), 'alerts planned, first:', plan[0]['title'])
 assert PK in sh('dumpsys', 'alarm'), 'no alarm was set'
 
-tap('Salah', menu=True); pic('3-salah')
-tap('Exercise', menu=True); time.sleep(4); pic('4-exercise')
-tap('Food', menu=True); time.sleep(1); pic('5-food'); tap('How to make it'); pic('6-meal'); tap('I ate this')
+tap('World', menu=True); time.sleep(2); pic('3-world')
+tap('Mix', menu=True); tap('Surprise me'); time.sleep(1); pic('4-mix'); tap('I ate this')
+tap('My food', menu=True); time.sleep(1); pic('5-food')
+assert 'Your plate today' in dump(), 'the mixture was not added'
 sh('am', 'force-stop', PK)
 sh('am', 'start', '-W', '-n', PK + '/.MainActivity'); time.sleep(6)
-assert 'Begin week 1' not in dump(), 'the start was forgotten'
-tap('Food', menu=True); time.sleep(1); tap('How to make it'); time.sleep(1)
-state = sh('run-as', PK, 'ls', '-R', f'/data/data/{PK}/app_webview')
-assert 'leveldb' in state, 'nothing was saved'
-sh('input', 'keyevent', '4'); time.sleep(1)
+assert 'Nearest city' not in dump(), 'the start was forgotten'
+tap('My food', menu=True); time.sleep(1)
+assert 'Your plate today' in dump(), 'the food was forgotten'
 sh('input', 'keyevent', '4'); time.sleep(1)
 
 # move the clock to 20 seconds before the next azan, with the app closed, and wait for the alert

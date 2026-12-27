@@ -1,0 +1,945 @@
+LK
+Fish cutlets|s|b|friedfish 70,potato 50,onion 10,chilli 3
+Fish rolls|s|d|pastry 70,fish 50,potato 40,onion 15,oil 6
+Isso vadai|s|f|lentil 110,shrimp 35,onion 15,chilli 4,oil 10
+Pineapple with chilli|s|b|pineapple 180,chilli 4
+Mung kavum|s|s|mung 60,riceflour 25,honey 25,oil 8
+Kurakkan roti with sambol|b|p|roti 110,coconut 40,onion 20,chilli 5
+Rice and curry|m|p|rice 180,lentil 80,chicken 80,spinach 60,coconut 15,oil 6
+Red rice with fish curry|m|p|brrice 180,tuna 90,curry 40,gbeans 60,coconut 15
+String hoppers with dhal|bm|p|stringh 160,lentil 100,coconut 20,egg 50,curry 50
+Egg hoppers|b|p|hopper 120,egg 50,lentil 60,coconut 15
+Kottu roti|m|r|roti 130,chicken 70,egg 50,cabbage 40,carrot 40,leek 30,oil 12
+Kola kenda|b|b|brrice 80,cocomilk 40,herbs 40,water 100
+Kiribath|b|p|rice 180,cocomilk 70,onion 20,chilli 5
+Pol roti with sambol|b|p|roti 110,coconut 45,onion 20,chilli 5
+Lamprais|m|p|basmati 180,chicken 80,eggplant 50,egg 50,oil 10
+Polos curry with rice|m|p|rice 180,polos 150,cocomilk 60,curry 40
+Tempered chickpeas|s|b|chickpea 160,coconut 15,onion 20,oil 5,chilli 4
+Curd and treacle|s|s|yoghurt 170,honey 25
+IN
+Dal and rice|m|p|rice 180,lentil 160,ghee 8,onion 20,tomato 30
+Chole with roti|m|p|chickpea 150,roti 90,tomato 60,onion 40,oil 10
+Palak paneer with roti|m|p|spinach 150,paneer 80,roti 90,oil 10,cream 10
+Butter chicken with naan|m|p|chicken 120,tomsauce 80,cream 30,butter 10,naan 90
+Vegetable biryani|m|r|basmati 220,carrot 40,peas 40,potato 50,yoghurt 30,ghee 10
+Chicken biryani|m|r|basmati 220,chicken 110,onion 40,yoghurt 30,ghee 12
+Masala dosa|bm|w|dosa 130,potato 120,onion 30,lentil 60,oil 8,coconut 15
+Idli with sambar|b|p|idli 160,lentil 100,carrot 30,coconut 20
+Poha|b|r|rice 170,peanut 15,onion 30,potato 40,oil 8,lemon 10
+Aloo paratha with curd|b|p|roti 120,potato 90,butter 10,yoghurt 100
+Rajma with rice|m|p|beans 160,rice 180,tomato 50,onion 30,oil 8
+Aloo gobi|m|r|potato 120,cauli 130,tomato 40,oil 10,roti 90
+Fish curry with rice|m|p|rice 180,fish 110,curry 60,tomato 40
+Samosa|s|d|pastry 60,potato 50,peas 20,oil 5
+Upma|b|r|couscous 180,peas 30,carrot 30,cashew 10,ghee 8
+Khichdi|m|b|rice 130,mung 100,ghee 8,carrot 30
+Lassi|sd|c|yoghurt 170,water 80,sugar 12
+Fruit chaat|s|r|apple 60,banana 60,papaya 60,pomegr 30,lemon 8
+PK
+Beef nihari with naan|m|b|beef 120,gravy 100,naan 90,oil 10,herbs 5
+Haleem|m|b|lentil 100,barley 80,beef 70,onion 20,ghee 10
+Chicken karahi with roti|m|p|chicken 130,tomato 100,roti 90,oil 14,chilli 8
+Halwa puri|b|p|roti 100,chickpea 100,oil 15,sugar 15,potato 50
+Chapli kebab with naan|m|p|mince 110,naan 90,tomato 30,onion 20,yoghurt 40
+Seekh kebab plate|m|k|mince 120,onion 30,naan 90,yoghurt 40,lemon 10
+BD
+Bhuna khichuri|m|r|rice 160,mung 90,beef 60,ghee 10,onion 20
+Hilsa fish with rice|m|p|rice 200,sardine 110,curry 50,spinach 50
+Morog polao|m|r|basmati 220,chicken 110,yoghurt 30,ghee 12
+Panta bhat|b|b|rice 180,water 150,onion 20,chilli 6,friedfish 50
+Fuchka|s|d|wrapper 60,chickpea 50,potato 50,onion 15,lemon 10
+NP
+Dal bhat|m|p|rice 200,lentil 160,spinach 70,potato 60,ghee 6
+Momo dumplings|ms|d|wrapper 120,mince 70,onion 30,cabbage 40,tomsauce 40
+Sel roti|bs|s|riceflour 60,sugar 15,ghee 12,milk 30
+Dhido with greens|m|p|maizemeal 220,spinach 120,lentil 100,ghee 6
+BT
+Ema datshi with red rice|m|p|brrice 200,chilli 60,freshch 50,onion 20
+Buckwheat noodles|m|n|soba 200,egg 50,butter 10,chilli 8
+Kewa datshi|m|b|potato 180,freshch 45,chilli 15,butter 8
+MV
+Mas huni with roshi|b|p|tuna 70,coconut 35,onion 25,roti 80,chilli 4
+Garudhiya with rice|m|b|tuna 100,broth 250,rice 160,lemon 10
+Fish hedhikaa|s|d|pastry 50,tuna 40,onion 15,coconut 10
+AF
+Kabuli pulao|m|r|basmati 220,lamb 100,carrot 50,raisins 20,almond 8,oil 12
+Mantu|m|d|wrapper 130,mince 80,onion 40,yoghurt 50,lentil 30
+Bolani|bs|w|pita 100,potato 80,leek 30,yoghurt 40,oil 8
+Ashak|m|d|wrapper 130,leek 70,yoghurt 60,mince 40
+CN
+Congee with egg|b|b|rice 110,broth 250,egg 50,leek 10,peanut 10
+Tomato and egg with rice|m|p|egg 110,tomato 150,rice 180,oil 10,sugar 4
+Mapo tofu with rice|m|p|tofu 160,mince 40,rice 180,redchsauce 30,oil 8
+Kung pao chicken|m|r|breast 120,peanut 20,pepper 60,rice 180,soysauce 12,oil 10
+Pork and cabbage dumplings|m|d|wrapper 150,pork 70,cabbage 80,leek 20,soysauce 10
+Beef noodle soup|m|n|noodle 200,beef 90,broth 350,spinach 50,soysauce 12
+Stir-fried greens|m|r|spinach 200,garlic 8,oil 8,soysauce 6,rice 180
+Steamed fish with ginger|m|p|fish 150,leek 20,soysauce 12,rice 180,oil 6
+Vegetable fried rice|m|r|rice 220,egg 50,peas 40,carrot 40,oil 10,soysauce 8
+Steamed bun and soy milk|b|p|bun 100,soymilk 240,egg 50
+Hot pot, mixed|m|b|broth 350,beef 70,tofu 70,cabbage 80,mushroom 50,glassn 80
+HK
+Wonton noodles|m|n|noodle 180,wrapper 60,shrimp 60,broth 350,leek 10
+Char siu with rice|m|p|rice 200,pork 100,honey 10,cabbage 60
+Pineapple bun and milk tea|bs|p|bun 80,butter 10,tea 200,condmilk 25
+MO
+Minchi with rice|m|p|mince 100,potato 80,rice 180,egg 50,soysauce 10
+Portuguese-style chicken|m|r|chicken 120,potato 100,cocomilk 50,olives 15,rice 150
+TW
+Beef noodle soup, Taiwan style|m|n|noodle 200,beef 100,broth 350,tomato 40,spinach 40
+Braised pork rice|m|p|rice 200,pork 80,egg 50,soysauce 12,kimchi 20
+Oyster omelette|ms|f|egg 100,mussel 60,starch 25,lettuce 30,redchsauce 20
+Bubble tea|sd|c|tea 250,milk 100,starch 30,sugar 20
+JP
+Grilled salmon breakfast|b|p|salmon 80,rice 160,miso 15,tofu 30,seaweed 5
+Sushi, mixed|m|p|rice 200,salmon 50,tuna 40,seaweed 5,egg 20,soysauce 10
+Ramen|m|n|noodle 220,pork 50,egg 50,broth 380,leek 15,seaweed 5
+Chicken katsu curry|m|p|rice 200,friedch 110,curry 110,carrot 30
+Udon soup|m|n|noodle 230,broth 350,seaweed 8,leek 15,egg 50
+Oyakodon|m|r|rice 200,chicken 80,egg 80,onion 40,soysauce 12
+Okonomiyaki|m|f|flour 50,cabbage 130,egg 60,shrimp 40,mayo 10,oil 8
+Onigiri|bs|p|rice 180,salmon 30,seaweed 4
+Miso soup|bs|b|miso 18,tofu 60,seaweed 8,broth 220
+KR
+Bibimbap|m|r|rice 210,beef 50,egg 50,spinach 50,carrot 40,sprouts 50,redchsauce 20
+Kimchi stew with rice|m|b|kimchi 130,tofu 80,pork 50,broth 250,rice 180
+Bulgogi with rice|m|p|beef 120,rice 200,onion 40,soysauce 14,lettuce 40,sugar 6
+Japchae|m|n|glassn 200,beef 40,spinach 40,carrot 40,mushroom 30,sesame 4,oil 8
+Kimbap|ms|p|rice 200,egg 40,carrot 30,spinach 30,seaweed 5,ham 20
+Samgyetang|m|b|chicken 150,sticky 80,garlic 8,broth 350
+Tteokbokki|s|b|idli 200,redchsauce 50,fish 30,cabbage 40,sugar 8
+Seaweed soup with rice|b|b|seaweed 40,beef 40,broth 300,rice 160
+KP
+Cold buckwheat noodles|m|n|soba 220,beef 40,egg 50,cucumber 50,broth 300
+Kimchi with rice and tofu|m|p|rice 200,kimchi 100,tofu 90
+MN
+Buuz|m|d|wrapper 140,lamb 90,onion 40
+Khuushuur|ms|d|pastry 90,mince 70,onion 30
+Tsuivan|m|n|noodle 200,lamb 80,carrot 50,cabbage 60,oil 10
+VN
+Pho with beef|m|n|ricenoodle 200,beef 80,broth 400,sprouts 40,herbs 10,lemon 8
+Pho with chicken|bm|n|ricenoodle 200,breast 80,broth 400,sprouts 40,herbs 10
+Banh mi|bm|w|baguette 100,pork 60,carrot 30,cucumber 30,herbs 8,mayo 10
+Fresh spring rolls|ms|w|ricenoodle 80,shrimp 50,lettuce 40,herbs 10,pbutter 16
+Broken rice with pork|m|p|rice 200,pork 100,egg 50,cucumber 40,fishsauce 12
+Bun cha|m|n|ricenoodle 180,pork 100,lettuce 40,herbs 10,fishsauce 18
+TH
+Pad thai|m|r|ricenoodle 220,shrimp 60,egg 50,tofu 40,sprouts 50,peanut 15,oil 12
+Green curry with rice|m|b|chicken 90,cocomilk 110,eggplant 60,rice 180,greensauce 10
+Basil chicken with rice|m|p|chicken 110,rice 200,egg 50,chilli 8,oil 12,herbs 10
+Tom yum soup|m|b|shrimp 90,mushroom 60,broth 350,tomato 40,lemon 15
+Green papaya salad|ms|r|papaya 150,tomato 50,peanut 15,gbeans 30,fishsauce 12,sugar 6
+Mango sticky rice|s|s|sticky 150,mango 120,cocomilk 50,sugar 10
+Rice porridge with pork|b|b|rice 110,broth 280,mince 40,egg 50,leek 10
+LA
+Larb with sticky rice|m|p|mince 110,sticky 180,herbs 20,onion 20,lemon 15
+Khao piak sen|bm|n|ricenoodle 200,chicken 80,broth 380,leek 10
+Bamboo shoot soup|m|b|bamboo 150,mushroom 50,pumpkin 60,broth 280,sticky 120
+KH
+Fish amok|m|b|fish 130,cocomilk 90,rice 180,spinach 30
+Beef lok lak|m|p|beef 120,rice 200,tomato 50,lettuce 40,egg 50
+Num banh chok|b|n|ricenoodle 200,fish 60,cocomilk 40,cucumber 40,sprouts 40
+MM
+Mohinga|b|n|ricenoodle 180,fish 70,chickpea 30,broth 300,egg 50,onion 20
+Tea leaf salad|ms|r|cabbage 80,tomato 60,peanut 25,sesame 8,beans 30,oil 10
+Shan noodles|bm|n|ricenoodle 200,chicken 70,tomsauce 40,peanut 12,kimchi 20
+MY
+Nasi lemak|bm|p|rice 190,cocomilk 40,egg 50,peanut 15,driedfish 8,cucumber 40,redchsauce 25
+Laksa|m|n|ricenoodle 200,shrimp 60,cocomilk 90,tofu 40,sprouts 40,broth 200
+Roti canai with dhal|b|p|roti 120,lentil 120,ghee 10
+Satay with rice cake|m|k|chicken 110,pbutter 30,rice 130,cucumber 40,onion 20
+Mee goreng|m|r|noodle 220,egg 50,tofu 50,cabbage 50,redchsauce 25,oil 12
+SG
+Hainanese chicken rice|m|p|rice 210,chicken 120,cucumber 50,oil 8,broth 100
+Chilli crab with buns|m|p|crab 150,redchsauce 70,egg 25,bun 100
+Kaya toast with eggs|b|p|bread 60,butter 12,custard 20,egg 100
+ID
+Nasi goreng|bm|r|rice 220,egg 50,shrimp 40,cabbage 30,redchsauce 15,oil 12
+Gado-gado|m|r|tofu 60,tempeh 50,potato 80,gbeans 50,sprouts 50,egg 50,pbutter 30
+Beef rendang with rice|m|p|beef 110,cocomilk 60,rice 190,coconut 10
+Soto ayam|m|b|chicken 90,glassn 60,broth 350,egg 50,sprouts 30,rice 100
+Bubur ayam|b|b|rice 120,broth 280,chicken 50,egg 40,soysauce 6
+Tempeh orek with rice|m|p|tempeh 110,rice 190,soysauce 14,chilli 5,oil 8,gbeans 50
+PH
+Chicken adobo with rice|m|p|chicken 130,rice 200,soysauce 16,garlic 8,oil 8
+Sinigang|m|b|pork 90,radish 50,spinach 50,tomato 50,broth 350,rice 150
+Pancit|m|r|ricenoodle 210,shrimp 40,chicken 40,carrot 40,cabbage 50,oil 10
+Tapsilog|b|p|beef 90,rice 190,egg 50,garlic 5,oil 8
+Halo-halo|s|s|condmilk 30,milk 60,beans 30,banana 40,corn 20,icecream 40
+Ginataang gulay|m|b|pumpkin 120,gbeans 60,cocomilk 80,shrimp 40,rice 150
+BN
+Ambuyat with fish|m|p|starch 60,water 180,fish 90,redchsauce 25,spinach 50
+Nasi katok|m|p|rice 200,friedch 100,redchsauce 25
+TL
+Ikan sabuko|m|p|fish 130,rice 190,pepper 40,oil 8,lemon 10
+Batar da'an|m|b|corn 110,mung 80,pumpkin 100,garlic 5,oil 6
+KZ
+Beshbarmak|m|p|noodle 200,lamb 120,onion 50,broth 150
+Baursak and tea|bs|p|pastry 70,tea 240,honey 15
+Kurt and bread|s|p|freshch 40,bread 60
+KG
+Laghman|m|n|noodle 220,beef 80,pepper 50,tomato 60,broth 150,oil 10
+Oromo|m|d|wrapper 150,lamb 60,potato 60,onion 30
+UZ
+Plov|m|r|rice 220,lamb 90,carrot 80,chickpea 30,oil 16
+Uzbek samsa|bs|d|pastry 90,lamb 60,onion 30
+Shurpa|m|b|lamb 90,potato 90,carrot 40,broth 350,bread 40
+TJ
+Qurutob|m|r|pita 110,yoghurt 120,tomato 60,cucumber 50,herbs 10,oil 12
+Oshi burida|m|n|noodle 150,beans 50,yoghurt 60,broth 250,mince 30
+TM
+Dograma|m|b|lamb 100,pita 90,onion 40,broth 250
+Turkmen pishme and tea|bs|p|pastry 70,tea 240,sugar 8
+IR
+Ghormeh sabzi with rice|m|p|rice 200,lamb 80,beans 50,spinach 100,herbs 25,oil 10
+Chelo kebab|m|k|rice 210,mince 120,tomato 80,butter 8,onion 20
+Fesenjan with rice|m|p|chicken 110,walnut 30,pomegr 30,rice 190
+Ash reshteh|m|b|noodle 90,beans 50,chickpea 40,spinach 70,yoghurt 30,broth 200
+Bread, white cheese and walnuts|b|p|pita 80,feta 40,walnut 15,cucumber 50,tea 200
+IQ
+Masgouf with rice|m|p|fish 170,rice 170,tomato 60,lemon 15,olive 8
+Dolma|m|p|rice 120,mince 50,onion 40,tomsauce 40,lettuce 40,olive 10
+Iraqi tashreeb|m|b|pita 90,lamb 100,chickpea 50,broth 250
+SA
+Chicken kabsa|m|r|basmati 230,chicken 130,raisins 12,almond 8,carrot 30,oil 10
+Jareesh|m|b|bulgur 180,yoghurt 70,chicken 60,onion 30,ghee 8
+Dates and Arabic coffee|s|p|dates 50,coffee 120
+Mutabbaq|ms|w|pita 90,mince 60,egg 50,leek 25,oil 10
+YE
+Saltah|m|b|lamb 70,potato 60,egg 40,tomato 50,broth 180,pita 80
+Mandi|m|r|basmati 230,lamb 120,raisins 10,oil 10
+Ful with bread|b|b|favab 170,pita 80,tomato 40,olive 10
+OM
+Omani shuwa with rice|m|p|lamb 130,rice 210,oil 8,onion 20
+Majboos with fish|m|r|basmati 220,fish 130,tomato 40,oil 10
+AE
+Machboos|m|r|basmati 230,chicken 120,tomato 40,lemon 10,oil 10
+Balaleet|b|p|glassn 150,egg 80,sugar 15,ghee 10
+Harees|m|b|barley 180,chicken 70,ghee 10
+Luqaimat|s|s|flour 45,oil 12,honey 25,sesame 4
+QA
+Qatari machboos|m|r|basmati 230,lamb 110,tomato 40,oil 10
+Thareed|m|b|pita 80,lamb 80,potato 60,carrot 40,broth 200
+BH
+Bahraini chicken machboos|m|r|basmati 230,chicken 120,tomato 40,oil 10
+Muhammar with fish|m|p|basmati 200,dates 20,friedfish 110
+KW
+Mutabbaq samak|m|r|basmati 220,fish 130,onion 40,oil 10
+Gers ogaily|s|s|cake 70,sesame 4,tea 200
+JO
+Mansaf|m|r|rice 210,lamb 120,labneh 80,almond 10,pita 40
+Maqluba|m|r|rice 210,chicken 90,eggplant 80,cauli 50,oil 14
+Falafel plate|bm|p|falafel 100,hummus 70,pita 70,tomato 50,cucumber 50
+PS
+Musakhan|m|f|pita 110,chicken 120,onion 100,olive 18,almond 6
+Maftoul with chicken|m|r|couscous 200,chicken 90,chickpea 50,onion 30,olive 8
+Hummus with olive oil and bread|b|p|hummus 130,olive 10,pita 80,tomato 40
+LB
+Tabbouleh|ms|r|herbs 70,bulgur 60,tomato 90,lemon 20,olive 15,onion 15
+Manakish with zaatar|b|f|pita 120,sesame 8,olive 15,herbs 5
+Kibbeh with yoghurt|m|d|bulgur 90,mince 90,pinenut 8,yoghurt 100,oil 8
+Fattoush|m|r|lettuce 80,tomato 80,cucumber 70,pita 40,olive 14,lemon 10
+Mujaddara|m|r|lentil 130,rice 110,onion 60,olive 12
+Shish tawook|m|k|breast 130,pita 70,yoghurt 40,pepper 40,garlic 5
+SY
+Fatteh|b|r|pita 60,chickpea 100,yoghurt 120,tahini 15,pinenut 6,ghee 6
+Muhammara with bread|s|b|pepper 80,walnut 25,bread 50,olive 10
+Freekeh with chicken|m|r|bulgur 200,chicken 110,peas 30,almond 8,ghee 8
+IL
+Shakshuka|bm|b|egg 100,tomsauce 150,pepper 60,onion 40,olive 10,bread 50
+Sabich|m|w|pita 90,eggplant 70,egg 50,hummus 40,tomato 40,tahini 10
+Israeli couscous with vegetables|m|r|couscous 200,courgette 60,carrot 40,olive 10
+TR
+Turkish breakfast|b|p|egg 50,feta 35,olives 25,tomato 70,cucumber 60,bread 60,honey 10
+Lentil soup|bm|b|lentil 150,carrot 30,broth 200,lemon 10,bread 40,butter 6
+Doner with rice|m|p|lamb 110,rice 180,tomato 50,lettuce 30,yoghurt 50
+Lahmacun|m|f|pita 120,mince 60,tomato 40,herbs 10,lemon 10
+Menemen|b|r|egg 110,tomato 120,pepper 60,bread 60,olive 10
+Stuffed peppers|m|p|pepper 150,rice 90,mince 60,tomsauce 40,olive 8,yoghurt 50
+Baklava|s|s|pastry 45,pistachio 15,honey 20,butter 5
+CY
+Halloumi and salad|bm|p|freshch 80,tomato 80,cucumber 70,pita 60,olive 10
+Cypriot souvlaki in pita|m|w|pita 90,chicken 110,tomato 40,cabbage 40,yoghurt 40
+AM
+Khorovats|m|k|lamb 140,eggplant 60,pepper 50,pita 60,onion 30
+Harissa porridge|m|b|barley 190,chicken 80,butter 10
+Armenian dolma|m|p|mince 80,rice 60,cabbage 80,yoghurt 50
+AZ
+Azerbaijani plov|m|r|rice 220,lamb 80,raisins 20,butter 14
+Qutab|bs|w|pita 90,spinach 60,herbs 20,yoghurt 40,butter 8
+Dushbara|m|d|wrapper 110,mince 60,broth 250,herbs 5
+GE
+Khachapuri|bm|f|pita 130,mozz 90,egg 50,butter 10
+Khinkali|m|d|wrapper 160,mince 100,onion 30
+Lobio with corn bread|m|b|beans 190,walnut 12,onion 40,arepa 70,herbs 8
+Badrijani nigvzit|s|p|eggplant 150,walnut 30,pomegr 15,oil 8
+IT
+Spaghetti with tomato|m|n|pasta 230,tomsauce 130,olive 10,cheese 10
+Bolognese|m|n|pasta 220,mince 80,tomsauce 100,carrot 20,cheese 10,olive 6
+Pizza margherita|m|f|pita 160,tomsauce 60,mozz 90,olive 8
+Risotto with mushrooms|m|r|rice 220,mushroom 80,cheese 20,butter 12
+Minestrone|m|b|whiteb 60,carrot 50,courgette 60,potato 60,pasta 50,tomsauce 60,olive 6
+Lasagne|m|s|pasta 150,mince 80,creamsauce 70,tomsauce 70,mozz 30
+Caprese salad|ms|p|mozz 90,tomato 150,olive 12,herbs 5
+Gnocchi with pesto|m|r|potato 180,flour 40,greensauce 30,pinenut 5
+Cornetto and cappuccino|b|p|pastry 55,milk 120,coffee 60
+ES
+Seafood paella|m|r|basmati 220,shrimp 50,mussel 50,squid 40,pepper 40,olive 12
+Tortilla de patatas|bms|f|egg 100,potato 150,onion 40,olive 15
+Gazpacho|ms|b|tomato 200,cucumber 50,pepper 40,olive 12,bread 20
+Pan con tomate|b|p|baguette 70,tomato 70,olive 10
+Lentejas|m|b|lentil 200,carrot 40,potato 50,sausagep 40,olive 6
+Churros and chocolate|s|s|pastry 70,choc 30,milk 80,sugar 8
+PT
+Bacalhau a bras|m|r|driedfish 45,fries 90,egg 80,onion 50,olive 14,olives 15
+Caldo verde|m|b|potato 140,kale 80,sausagep 35,olive 8,broth 200
+Grilled sardines with potatoes|m|p|sardine 120,potato 160,pepper 50,olive 10
+Pastel de nata|s|s|pastry 35,custard 45
+FR
+Ratatouille|m|r|eggplant 100,courgette 100,tomato 100,pepper 50,olive 14,bread 50
+Quiche|m|s|pastry 60,egg 60,cream 40,cheese 25,ham 25
+Coq-style chicken stew|m|b|chicken 140,carrot 50,mushroom 50,onion 40,potato 120,gravy 60
+Nicoise salad|m|r|tuna 80,egg 50,potato 80,gbeans 60,tomato 60,olives 20,olive 10
+Onion soup|m|b|onion 160,broth 280,baguette 50,cheese 30,butter 10
+Croissant and coffee|b|p|pastry 60,coffee 180,milk 40
+Crepe with fruit|bs|f|pancake 110,strawberry 80,honey 12
+BE
+Moules-frites|m|p|mussel 160,fries 140,onion 20,butter 8
+Waterzooi|m|b|chicken 110,potato 100,carrot 40,leek 40,cream 30,broth 150
+Waffle with berries|bs|s|pancake 110,berries 70,honey 10
+LU
+Judd mat gaardebounen|m|p|ham 110,favab 120,potato 130,creamsauce 40
+Bouneschlupp|m|b|gbeans 120,potato 100,sausagep 40,broth 200,cream 15
+NL
+Stamppot|m|p|mash 240,kale 90,sausagep 80,gravy 40
+Pea soup|m|b|peas 180,carrot 40,potato 50,sausagep 40,rye 32
+Bread with cheese|b|p|wwbread 70,cheese 40,butter 8,milk 200
+Stroopwafel and tea|s|p|cookie 32,tea 240
+DE
+Bratwurst with potato salad|m|p|sausagep 120,potato 170,vinegar 12,sauerkraut 70
+Sauerbraten with red cabbage|m|p|beef 120,cabbage 110,potato 130,gravy 60
+Muesli with fruit|b|b|oatsdry 50,apple 80,yoghurt 120,raisins 12,almond 8
+Rye bread with cheese and egg|b|p|rye 80,cheese 30,egg 50,butter 6,cucumber 40
+Lentil stew, German style|m|b|lentil 190,carrot 50,potato 70,sausagep 50,vinegar 5
+Pretzel|s|p|bun 90,butter 8
+AT
+Wiener schnitzel|m|p|pork 120,flour 20,oil 14,potato 150,lemon 10,lettuce 30
+Tafelspitz|m|p|beef 130,potato 120,carrot 50,broth 100
+Kaiserschmarrn|bs|s|pancake 150,jam 30,sugar 6
+CH
+Rosti with egg|bm|f|potato 220,egg 60,butter 14,lettuce 30
+Cheese fondue|m|b|cheese 110,baguette 130,apple 60
+Birchermuesli|b|b|oatsdry 45,yoghurt 130,apple 90,almond 10,berries 40
+LI
+Kasknopfle|m|r|noodle 200,cheese 60,onion 40,butter 8,apple 50
+MC
+Barbajuan|s|d|pastry 60,spinach 40,freshch 20
+Mediterranean fish with vegetables|m|p|fish 150,courgette 70,tomato 70,olive 12,potato 100
+AD
+Trinxat|m|f|potato 170,cabbage 110,bacon 25,olive 10
+Grilled trout with almonds|m|p|salmon 150,almond 12,potato 120,butter 8
+SM
+Bean and pasta soup|m|b|whiteb 120,pasta 80,tomsauce 60,olive 8
+Piadina|m|w|tortillaw 90,ham 40,freshch 40,lettuce 25
+VA
+Pasta with vegetables|m|n|pasta 220,courgette 70,tomato 70,olive 10,cheese 12
+MT
+Rabbit-style stew|m|b|chicken 140,tomsauce 80,potato 110,carrot 40,peas 40
+Pastizzi|bs|d|pastry 70,freshch 40
+Ftira|m|w|baguette 110,tuna 60,tomato 50,olives 15,olive 10
+GB
+Fish and chips|m|p|friedfish 170,fries 180,peas 70
+Full English breakfast|b|p|egg 60,sausagep 60,bacon 25,beans 100,tomato 60,wwbread 60,mushroom 40
+Sunday roast|m|p|beef 110,potato 140,carrot 60,broccoli 60,gravy 60
+Shepherd's pie|m|s|mince 100,mash 190,carrot 40,peas 40,gravy 40
+Porridge with banana|b|b|oats 240,banana 90,milk 60,honey 8
+Beans on toast|bm|p|beans 180,tomsauce 40,wwbread 70,butter 6
+Jacket potato with tuna|m|p|potato 250,tuna 80,mayo 14,corn 30,lettuce 30
+Scone with jam and cream|s|s|cake 60,jam 20,cream 25
+IE
+Irish stew|m|b|lamb 100,potato 160,carrot 60,onion 50,broth 200
+Colcannon with ham|m|p|mash 240,cabbage 90,ham 80,butter 8
+Soda bread with butter|bs|p|wwbread 90,butter 12,jam 15
+DK
+Smorrebrod with herring|m|p|rye 80,sardine 70,onion 20,butter 10,egg 25
+Frikadeller with potatoes|m|p|pork 110,potato 150,gravy 50,cabbage 60
+SE
+Meatballs with mash|m|p|mince 110,mash 200,gravy 50,berries 25,cucumber 30
+Salmon with dill potatoes|m|p|salmon 130,potato 170,cream 20,herbs 6
+Crispbread with cheese|b|p|rye 40,cheese 30,cucumber 40,milk 200
+Cinnamon bun|s|s|bun 80,butter 10,sugar 12
+NO
+Farikal|m|b|lamb 130,cabbage 180,potato 120
+Salmon with cucumber salad|m|p|salmon 140,potato 150,cucumber 70,cream 15
+Brown cheese on bread|b|p|wwbread 70,cheese 30,jam 15
+FI
+Salmon soup|m|b|salmon 90,potato 130,leek 30,cream 30,broth 180,rye 32
+Karelian pasty|bs|d|rye 50,rice 70,butter 10,egg 25
+Rye porridge with berries|b|b|oats 230,berries 70,milk 60
+IS
+Plokkfiskur|m|r|fish 120,potato 150,creamsauce 60,onion 30,rye 32
+Icelandic lamb soup|m|b|lamb 100,potato 80,carrot 50,cabbage 40,broth 250
+Skyr with berries|bs|b|labneh 180,berries 70,honey 8
+EE
+Black bread with sprats|bs|p|rye 70,sardine 40,egg 25,butter 8
+Mulgipuder|m|b|mash 200,barley 80,bacon 25,onion 20
+Kama with buttermilk|bs|c|kefir 230,oatsdry 25,honey 10
+LV
+Grey peas with bacon|m|b|chickpea 180,bacon 30,onion 40,kefir 100
+Cold beet soup|m|b|beet 100,kefir 200,cucumber 60,egg 50,potato 80
+LT
+Cepelinai|m|d|potato 240,mince 70,cream 25,bacon 12
+Saltibarsciai|m|b|beet 100,kefir 200,cucumber 60,egg 50,potato 100
+PL
+Pierogi with potato and cheese|m|d|wrapper 150,potato 90,freshch 40,onion 30,butter 10
+Bigos|m|b|sauerkraut 130,cabbage 80,sausagep 60,beef 50,mushroom 30,rye 32
+Zurek|m|b|broth 280,sausagep 50,egg 50,potato 80,flour 12
+Barszcz|ms|b|beet 130,broth 250,wrapper 50,mushroom 20
+Cottage cheese on bread|b|p|rye 70,freshch 60,radish 40,herbs 5
+CZ
+Svickova|m|p|beef 110,creamsauce 80,bun 100,berries 15,carrot 30
+Goulash with dumplings|m|p|beef 110,gravy 90,bun 110,onion 30
+Potato soup|m|b|potato 150,carrot 40,mushroom 30,broth 220,flour 8
+SK
+Bryndzove halusky|m|r|potato 150,flour 45,feta 60,bacon 20
+Kapustnica|m|b|sauerkraut 120,sausagep 60,mushroom 30,broth 250,cream 15
+HU
+Goulash soup|m|b|beef 100,potato 110,pepper 50,carrot 40,onion 40,broth 250
+Chicken paprikash|m|p|chicken 130,cream 30,noodle 160,pepper 40,onion 40
+Langos|s|f|pastry 110,cheese 30,cream 25,garlic 4
+SI
+Bean and sauerkraut stew|m|b|beans 110,sauerkraut 90,potato 80,broth 180
+Struklji|ms|d|wrapper 140,freshch 70,butter 10
+HR
+Black risotto|m|r|rice 210,squid 100,olive 12,onion 30
+Peka|m|p|lamb 130,potato 160,carrot 50,olive 14,onion 30
+Cevapi in bread|m|w|mince 120,pita 100,onion 30,pepper 30
+BA
+Cevapi with somun|m|w|mince 130,pita 110,onion 40,cream 20
+Burek|bm|d|pastry 120,mince 60,onion 20,yoghurt 100
+Begova corba|m|b|chicken 70,okra 40,carrot 30,cream 20,broth 230
+RS
+Sarma|m|p|cabbage 120,mince 80,rice 60,cream 15,potato 80
+Pljeskavica|m|w|mince 150,bun 90,onion 30,pepper 30
+Prebranac|m|b|whiteb 200,onion 60,oil 12,bread 50
+ME
+Kacamak|m|b|polenta 220,potato 80,freshch 50,cream 20
+Njegusi steak|m|p|pork 120,ham 25,cheese 30,potato 130
+MK
+Tavce gravce|m|b|whiteb 210,pepper 50,onion 40,oil 10,bread 50
+Ajvar with cheese and bread|bs|p|pepper 80,bread 70,feta 40,oil 6
+AL
+Tave kosi|m|s|lamb 110,yoghurt 150,egg 40,rice 50,butter 8
+Byrek with spinach|bm|d|pastry 110,spinach 80,feta 35
+Fergese|m|b|pepper 100,tomato 80,freshch 60,olive 12,bread 50
+XK
+Flija|ms|f|pancake 140,cream 25,butter 10,yoghurt 60
+Pepper stew with bread|m|b|pepper 130,mince 60,tomato 60,bread 60
+GR
+Greek salad|ms|r|tomato 130,cucumber 100,feta 50,olives 30,onion 20,olive 15
+Moussaka|m|s|eggplant 130,mince 80,creamsauce 80,potato 60,tomsauce 40,olive 10
+Souvlaki with pita|m|k|chicken 120,pita 80,yoghurt 50,tomato 40,cucumber 30
+Spanakopita|bm|d|pastry 80,spinach 90,feta 45,olive 6
+Fasolada|m|b|whiteb 190,tomsauce 60,carrot 40,olive 14
+Yoghurt with honey and walnuts|bs|b|labneh 180,honey 18,walnut 15
+BG
+Shopska salad|ms|r|tomato 130,cucumber 100,pepper 50,feta 50,oil 10
+Banitsa|b|d|pastry 90,feta 50,egg 40,yoghurt 60
+Tarator|ms|b|yoghurt 180,cucumber 100,walnut 10,garlic 3,oil 6
+RO
+Sarmale with polenta|m|p|cabbage 110,mince 80,rice 40,polenta 160,cream 20
+Ciorba de legume|m|b|carrot 60,potato 60,gbeans 50,tomsauce 50,broth 220,cream 10
+Mamaliga with cheese and egg|bm|p|polenta 230,feta 50,egg 50,cream 20
+MD
+Zeama|m|b|chicken 90,noodle 80,carrot 40,broth 300,lemon 8
+Placinta|bs|d|pastry 90,freshch 60,herbs 5
+UA
+Borscht|m|b|beet 90,cabbage 60,potato 60,beef 50,carrot 30,broth 220,cream 15
+Varenyky|m|d|wrapper 150,potato 100,onion 40,cream 25
+Holubtsi|m|p|cabbage 120,rice 70,mince 70,tomsauce 50
+Syrnyky|b|s|freshch 110,flour 25,egg 25,cream 20,jam 15
+BY
+Draniki|bm|f|potato 220,egg 30,oil 14,cream 30
+Machanka with pancakes|m|p|pork 90,gravy 70,pancake 120
+RU
+Shchi|m|b|cabbage 120,potato 60,beef 60,carrot 30,broth 250,rye 32
+Pelmeni|m|d|wrapper 160,mince 100,cream 25
+Buckwheat with mushrooms|m|r|buckwheat 220,mushroom 80,onion 40,butter 10
+Beef stroganoff|m|p|beef 110,cream 30,mushroom 50,noodle 170
+Blini with cream|bs|f|pancake 130,cream 25,honey 12
+GL
+Suaasat|m|b|lamb 110,rice 60,potato 60,onion 30,broth 250
+FO
+Fish with potatoes|m|p|fish 150,potato 180,butter 12,carrot 40
+EG
+Koshari|m|r|rice 110,pasta 80,lentil 80,chickpea 40,tomsauce 70,onion 25,oil 10
+Ful medames|b|b|favab 200,pita 80,olive 10,lemon 10,tomato 40
+Molokhia with rice|m|b|mollete 150,chicken 100,broth 180,rice 170,garlic 5
+Ta'ameya sandwich|bs|w|falafel 80,pita 80,tomato 40,tahini 12,lettuce 20
+Hawawshi|m|w|pita 110,mince 100,onion 30,pepper 20
+SD
+Ful with sesame oil|b|b|favab 200,bread 70,tomato 40,feta 20,oil 10
+Asida with stew|m|p|sorghum 240,mince 60,tomsauce 60,okra 40
+Kisra with mullah|m|p|injera 130,okra 70,mince 50,onion 30
+SS
+Aseeda with okra stew|m|p|sorghum 250,okra 100,beef 50,pbutter 12
+Groundnut greens|m|b|spinach 160,pbutter 30,tomato 40,maizemeal 180
+LY
+Bazeen|m|p|barley 220,lamb 100,tomsauce 60,potato 60,egg 50
+Libyan sharba|m|b|lamb 60,chickpea 50,pasta 40,tomsauce 50,broth 220
+TN
+Couscous with lamb|m|r|couscous 210,lamb 90,chickpea 40,carrot 50,pumpkin 50,olive 8
+Lablabi|b|b|chickpea 160,bread 50,egg 50,olive 10,broth 180
+Brik|ms|d|pastry 50,egg 50,tuna 30,herbs 5
+DZ
+Chakhchoukha|m|r|pita 120,lamb 90,chickpea 50,tomsauce 70
+Algerian couscous|m|r|couscous 210,chicken 90,courgette 60,carrot 50,chickpea 40
+Chorba frik|m|b|bulgur 70,lamb 50,chickpea 40,tomsauce 50,broth 220
+MA
+Chicken tagine with olives|m|r|chicken 130,olives 25,lemon 15,onion 50,olive 10,bread 70
+Harira|m|b|lentil 80,chickpea 60,tomsauce 60,beef 30,broth 200,flour 6
+Vegetable couscous|m|r|couscous 210,carrot 60,courgette 60,pumpkin 60,chickpea 50,olive 8
+Msemen with honey|b|f|roti 110,honey 18,butter 10
+Zaalouk|s|b|eggplant 160,tomato 90,olive 14,garlic 4,bread 50
+EH
+Camel-style tajine|m|r|beef 120,onion 50,olive 8,bread 80
+Millet porridge with milk|b|b|millet 200,milk 120,honey 8
+MR
+Thieboudienne, Mauritanian|m|r|rice 220,fish 110,carrot 40,cabbage 40,tomsauce 40,oil 12
+Mechoui with couscous|m|p|lamb 130,couscous 180
+ML
+Tiguadege na|m|b|pbutter 40,beef 80,tomsauce 60,rice 180,carrot 30
+To with okra sauce|m|p|millet 240,okra 100,fish 50,palmoil 8
+Fonio with vegetables|m|r|millet 200,cabbage 50,carrot 40,chicken 60,oil 8
+NE
+Dambou|bm|r|couscous 180,kale 80,onion 30,peanut 15,oil 8
+Millet paste with sauce|m|p|millet 240,tomsauce 70,beef 60,oil 8
+BF
+To with leaf sauce|m|p|maizemeal 240,spinach 120,pbutter 15,fish 40
+Riz gras|m|r|rice 220,beef 70,tomsauce 60,cabbage 40,oil 12
+Babenda|m|b|spinach 130,rice 100,peanut 15,driedfish 10
+SN
+Thieboudienne|m|r|rice 220,fish 120,carrot 40,cassava 40,cabbage 40,tomsauce 50,oil 12
+Chicken yassa|m|p|chicken 120,onion 130,lemon 20,rice 190,oil 12
+Mafe|m|b|beef 90,pbutter 40,tomsauce 60,rice 180,carrot 40
+Ndambe|b|w|cowpea 150,baguette 80,tomsauce 40,oil 6
+GM
+Domoda|m|b|beef 90,pbutter 40,pumpkin 60,rice 190
+Benachin|m|r|rice 220,fish 110,tomsauce 50,eggplant 50,oil 12
+GW
+Caldo de mancarra|m|b|pbutter 40,chicken 90,tomsauce 40,rice 190
+Grilled fish with lime|m|p|fish 150,rice 180,lemon 15,palmoil 8
+GN
+Riz sauce feuille|m|p|rice 210,cassleaf 130,beef 50,palmoil 12
+Fouti with okra|m|p|fufu 200,okra 100,fish 60,palmoil 8
+SL
+Cassava leaf stew|m|b|cassleaf 160,rice 200,fish 50,palmoil 14,pbutter 12
+Groundnut stew|m|b|pbutter 40,chicken 90,rice 190,tomsauce 50
+LR
+Jollof with chicken|m|r|rice 220,chicken 90,tomsauce 60,pepper 30,oil 12
+Palava sauce with rice|m|b|mollete 150,beef 60,rice 190,palmoil 12
+CI
+Attieke with grilled fish|m|p|cassava 200,fish 130,tomato 50,onion 30,oil 10
+Kedjenou chicken|m|b|chicken 130,eggplant 60,tomato 70,rice 170
+Alloco|s|p|friedplan 160,onion 25,chilli 6,tomato 30
+GH
+Jollof rice|m|r|rice 220,tomsauce 70,chicken 90,pepper 30,oil 12
+Waakye|bm|p|rice 160,cowpea 90,egg 50,fish 40,redchsauce 25,friedplan 40
+Banku with tilapia|m|p|maizemeal 250,fish 140,tomato 40,chilli 8,onion 20
+Fufu with light soup|m|b|fufu 220,goat 90,tomsauce 60,broth 200
+Red red|m|p|cowpea 180,friedplan 100,palmoil 12,tomsauce 40
+Kelewele|s|p|friedplan 150,peanut 20,chilli 4
+TG
+Fufu with sauce|m|b|fufu 220,chicken 80,tomsauce 60,broth 150
+Pate with gboma|m|p|maizemeal 240,spinach 120,fish 60,palmoil 10
+BJ
+Amiwo with chicken|m|p|maizemeal 240,tomsauce 60,chicken 110,oil 10
+Akassa with fish|m|p|maizemeal 240,friedfish 100,redchsauce 25
+NG
+Jollof rice with chicken|m|r|rice 220,tomsauce 70,chicken 100,friedplan 50,oil 12
+Egusi soup with pounded yam|m|p|fufu 230,melonseed 35,spinach 80,beef 60,palmoil 14
+Moin moin|bs|s|cowpea 190,egg 25,pepper 20,oil 10
+Akara with pap|b|p|falafel 90,polenta 220,sugar 6
+Efo riro with rice|m|p|spinach 160,beef 60,palmoil 14,rice 180
+Suya|ms|k|beef 130,peanut 15,onion 30,tomato 30
+Yam and egg sauce|b|p|yam 220,egg 100,tomato 60,onion 30,oil 10
+Pepper soup|m|b|goat 110,broth 320,chilli 8,herbs 5
+CM
+Ndole with plantain|m|p|spinach 150,peanut 30,shrimp 40,beef 40,plantain 150,oil 10
+Achu with yellow soup|m|p|taro 250,beef 70,palmoil 12,broth 100
+Poulet DG|m|r|chicken 120,friedplan 130,carrot 50,pepper 40,gbeans 30
+CF
+Chicken in peanut sauce|m|b|chicken 110,pbutter 35,tomsauce 40,cassava 160
+Gozo with greens|m|p|fufu 220,cassleaf 130,palmoil 10
+TD
+Jarret de boeuf|m|b|beef 110,carrot 50,cabbage 50,rice 170
+Daraba|m|b|okra 110,sweetpot 80,tomato 60,pbutter 25,spinach 40
+GA
+Nyembwe chicken|m|b|chicken 130,palmoil 16,rice 180,onion 30
+Smoked fish with cassava|m|p|driedfish 35,cassava 200,spinach 80,palmoil 8
+CG
+Poulet moambe|m|b|chicken 130,palmoil 14,pbutter 12,rice 180
+Saka saka with cassava|m|p|cassleaf 160,cassava 190,fish 50,palmoil 12
+CD
+Moambe chicken with fufu|m|p|chicken 120,palmoil 14,fufu 210,cassleaf 80
+Pondu with rice|m|p|cassleaf 170,rice 190,palmoil 12,onion 20
+Liboke fish|m|p|fish 160,tomato 50,plantain 150,palmoil 8
+GQ
+Fish in leaves with plantain|m|p|fish 150,plantain 170,palmoil 8
+Succotash, Guinean style|m|b|whiteb 120,corn 80,tomato 60,shrimp 40
+ST
+Calulu|m|b|driedfish 25,okra 80,tomato 60,palmoil 14,rice 170
+Grilled fish with breadfruit|m|p|fish 140,breadfruit 180,lemon 10
+CV
+Cachupa|bm|b|hominy 170,beans 80,sausagep 40,cabbage 50,sweetpot 50
+Buzio-style shellfish rice|m|r|rice 200,conch 90,tomato 50,olive 10
+ET
+Injera with misir wot|m|f|injera 230,lentil 160,onion 40,oil 12
+Doro wot with injera|m|f|injera 220,chicken 100,egg 50,onion 60,ghee 12
+Shiro|bm|f|injera 220,chickpea 130,oil 12,tomato 30
+Beyaynetu|m|f|injera 230,lentil 80,cabbage 60,beet 50,kale 60,oil 12
+Firfir|b|r|injera 200,tomsauce 60,ghee 10,chilli 5
+ER
+Zigni with taita|m|f|injera 220,beef 100,tomsauce 60,ghee 10
+Hilbet|m|f|injera 200,favab 100,yoghurt 40,tomato 30
+DJ
+Skoudehkaris|m|r|rice 210,lamb 90,tomsauce 60,oil 10
+Lahoh with honey|b|f|pancake 120,honey 18,tea 200
+SO
+Bariis iskukaris|m|r|basmati 230,goat 100,raisins 12,banana 80,oil 12
+Canjeero with suqaar|bm|f|pancake 130,beef 80,pepper 30,oil 8
+Maraq fahfah|m|b|goat 100,potato 70,carrot 40,broth 280
+KE
+Ugali with sukuma wiki|m|p|maizemeal 260,kale 150,tomato 40,oil 10
+Nyama choma with kachumbari|m|p|goat 140,tomato 80,onion 30,maizemeal 200
+Githeri|m|b|corn 120,beans 120,potato 60,carrot 30,oil 6
+Mandazi and chai|bs|p|pastry 70,tea 150,milk 90,sugar 8
+Irio|m|p|mash 200,peas 60,corn 50,spinach 40
+UG
+Matoke with groundnut sauce|m|p|plantain 250,pbutter 35,tomato 40,onion 20
+Rolex|bs|w|roti 100,egg 100,tomato 40,cabbage 30,oil 10
+Posho and beans|m|p|maizemeal 250,beans 150,oil 6
+TZ
+Pilau|m|r|basmati 230,beef 80,onion 40,potato 40,oil 12
+Chipsi mayai|bms|f|fries 150,egg 100,tomato 40,oil 6
+Ugali with fish|m|p|maizemeal 260,friedfish 110,spinach 80
+Zanzibar mix|s|b|potato 100,chickpea 40,lentil 40,mango 30,cassava 30,lemon 10
+RW
+Isombe|m|p|cassleaf 170,pbutter 20,eggplant 50,plantain 160
+Brochettes with plantain|m|k|goat 130,friedplan 130,chilli 5
+BI
+Ibiharage|m|b|beans 210,onion 40,palmoil 12,plantain 120
+Boko boko harees|m|b|bulgur 190,chicken 80,ghee 8
+MG
+Romazava with rice|m|b|beef 90,spinach 130,tomato 50,broth 180,rice 200
+Ravitoto|m|p|cassleaf 160,pork 80,rice 200
+Koba|s|s|peanut 35,banana 60,riceflour 25,sugar 12
+MU
+Dholl puri with curry|bms|w|roti 110,lentil 60,beans 60,tomato 40,oil 6
+Vindaye fish with rice|m|p|fish 120,rice 190,onion 40,oil 12
+Mine frites|m|r|noodle 220,chicken 50,egg 40,cabbage 40,oil 12
+SC
+Coconut fish curry|m|b|fish 130,cocomilk 80,rice 190,eggplant 40
+Grilled fish and chutney|m|p|fish 150,papaya 60,rice 180
+KM
+Langouste-style seafood with rice|m|p|shrimp 130,rice 190,butter 10,lemon 10
+Pilao comorien|m|r|basmati 230,beef 80,onion 40,oil 12
+MW
+Nsima with chambo|m|p|maizemeal 260,fish 130,spinach 80,oil 8
+Nsima with beans|m|p|maizemeal 250,beans 150,tomato 40,oil 6
+ZM
+Nshima with ifisashi|m|p|maizemeal 260,spinach 130,pbutter 25
+Kapenta with nshima|m|p|maizemeal 250,driedfish 35,tomato 50,oil 8
+ZW
+Sadza with muriwo|m|p|maizemeal 260,kale 140,tomato 40,oil 8
+Sadza ne nyama|m|p|maizemeal 250,beef 110,gravy 50,kale 60
+Dovi|m|b|pbutter 35,chicken 90,tomato 60,rice 170,okra 30
+MZ
+Matapa|m|b|cassleaf 160,pbutter 25,cocomilk 50,shrimp 50,rice 170
+Piri-piri chicken|m|p|chicken 150,fries 120,chilli 10,lemon 10,lettuce 40
+AO
+Muamba de galinha|m|b|chicken 120,palmoil 14,okra 60,pumpkin 60,maizemeal 170
+Funge with fish|m|p|fufu 230,fish 110,tomsauce 50,palmoil 10
+NA
+Kapana with pap|m|p|beef 130,maizemeal 210,tomato 50,onion 30
+Oshifima with spinach|m|p|millet 240,spinach 140,oil 8
+BW
+Seswaa with pap|m|p|beef 130,maizemeal 230,kale 80
+Dikgobe|m|b|cowpea 130,hominy 110,beef 30
+ZA
+Bobotie|m|s|mince 110,egg 40,milk 40,bread 20,raisins 12,rice 150
+Pap with chakalaka|m|p|maizemeal 240,beans 70,carrot 50,pepper 40,oil 8
+Bunny chow|m|w|bread 140,chickpea 80,chicken 60,curry 70
+Braai plate|m|p|beef 100,sausageb 60,corn 90,tomato 60,maizemeal 130
+Samp and beans|m|b|hominy 170,beans 110,onion 30,oil 6
+Malva pudding|s|s|cake 90,custard 60
+LS
+Papa with moroho|m|p|maizemeal 260,kale 150,oil 8
+Lesotho lamb stew|m|b|lamb 100,potato 90,carrot 40,broth 150
+SZ
+Karoo-style roast with pap|m|p|lamb 120,maizemeal 210,pumpkin 80
+Emasi with maize|bs|b|kefir 220,corn 100,sugar 6
+US
+Cheeseburger|m|w|bun 60,mince 110,cheese 25,lettuce 20,tomato 30,redchsauce 10
+Turkey and avocado sandwich|m|w|wwbread 70,turkey 70,avocado 50,lettuce 20,tomato 30
+Roast turkey dinner|m|p|turkey 130,mash 160,gbeans 70,gravy 50,berries 25
+Macaroni and cheese|m|r|pasta 200,cheese 50,milk 60,butter 8
+Clam chowder|m|b|mussel 70,potato 90,cream 40,milk 100,onion 30
+Chilli con carne|m|b|mince 90,beans 120,tomsauce 90,pepper 40,cheese 15,corn 30
+Cobb salad|m|r|lettuce 100,breast 90,egg 50,avocado 50,bacon 15,cheese 20,tomato 50
+Pancakes with berries|b|f|pancake 150,berries 70,honey 20,butter 6
+Eggs and toast|b|p|egg 100,wwbread 60,butter 8,orange 100
+Gumbo|m|b|shrimp 60,sausagep 40,okra 50,rice 140,pepper 40,flour 10,broth 180
+Oatmeal with nuts|b|b|oats 240,walnut 15,apple 70,honey 8
+Peanut butter sandwich|bs|w|wwbread 70,pbutter 32,jam 15
+Apple pie|s|s|pastry 50,apple 90,sugar 15
+CA
+Poutine|m|r|fries 200,freshch 50,gravy 80
+Tourtiere|m|s|pastry 70,pork 100,potato 40,onion 20
+Salmon with wild rice|m|p|salmon 140,brrice 180,broccoli 80,butter 6
+Butter tart|s|s|pastry 35,sugar 20,butter 10,raisins 10
+MX
+Tacos with beef|m|w|tortillac 78,beef 90,onion 20,herbs 6,lemon 10,avocado 30
+Chicken enchiladas|m|s|tortillac 90,chicken 90,redchsauce 60,cheese 30,cream 12
+Beans, rice and avocado|m|p|pintob 150,rice 160,avocado 60,tomato 50,cheese 15
+Huevos rancheros|b|f|tortillac 52,egg 100,redchsauce 50,beans 70,avocado 30
+Pozole|m|b|hominy 170,pork 80,broth 280,lettuce 30,radish 20,lemon 10
+Mole with chicken|m|p|chicken 120,mole 80,rice 170,sesame 3
+Chilaquiles|b|r|tortillac 80,greensauce 40,egg 50,cream 15,freshch 20,onion 15
+Guacamole with tortillas|s|b|avocado 120,tomato 40,onion 20,lemon 10,tortillac 50
+Elote|s|p|corn 150,mayo 10,freshch 15,chilli 2
+Aguachile|ms|r|shrimp 120,cucumber 70,lemon 30,onion 20,chilli 8
+GT
+Pepian|m|b|chicken 110,mole 60,potato 60,rice 150,melonseed 10
+Black beans with plantain|bm|p|blackb 150,friedplan 100,egg 50,cream 15
+Kak'ik|m|b|turkey 110,broth 300,tomato 50,rice 130
+BZ
+Rice and beans with stew chicken|m|p|rice 170,beans 90,cocomilk 25,chicken 110,friedplan 50
+Fry jacks|b|p|pastry 80,beans 80,egg 50,cheese 15
+SV
+Pupusas|bms|f|arepa 160,cheese 40,beans 50,cabbage 60
+Sopa de pata|m|b|beef 90,hominy 80,cassava 60,cabbage 40,broth 250
+HN
+Baleada|bms|w|tortillaw 90,beans 90,cheese 25,cream 15,egg 50
+Conch soup|m|b|conch 100,cocomilk 60,cassava 70,plantain 60,broth 180
+NI
+Gallo pinto|b|r|rice 170,beans 100,onion 20,oil 8,egg 50
+Nacatamal|bm|p|maizemeal 200,pork 60,potato 40,rice 30,oil 8
+CR
+Casado|m|p|rice 150,blackb 90,breast 100,friedplan 60,cabbage 50
+Gallo pinto with egg|b|r|rice 170,blackb 100,egg 50,cream 12,oil 6
+PA
+Sancocho|m|b|chicken 110,yam 120,corn 50,broth 300,herbs 6
+Arroz con pollo|m|r|rice 220,chicken 100,peas 30,carrot 30,olives 12,oil 10
+CU
+Ropa vieja|m|p|beef 120,pepper 50,tomsauce 50,rice 170,blackb 70
+Moros y cristianos|m|r|rice 180,blackb 120,onion 25,oil 10
+Cuban sandwich|m|w|baguette 110,ham 40,pork 50,cheese 30,cucumber 20
+JM
+Ackee-style saltfish breakfast|b|p|driedfish 35,egg 60,avocado 40,pepper 30,breadfruit 120
+Jerk chicken with rice and peas|m|p|chicken 130,rice 160,beans 70,cocomilk 20,chilli 6
+Curry goat|m|p|goat 120,curry 70,rice 180,potato 50
+Callaloo|bm|r|spinach 180,onion 30,tomato 40,oil 8,plantain 90
+HT
+Griot with pikliz|m|p|pork 120,friedplan 100,cabbage 60,chilli 6,rice 120
+Soup joumou|bm|b|pumpkin 160,beef 60,pasta 40,cabbage 40,potato 40,broth 180
+Diri ak djon djon|m|r|rice 220,mushroom 50,peas 40,oil 10
+DO
+La bandera|m|p|rice 170,beans 100,chicken 110,cabbage 40,avocado 40
+Mangu with eggs|b|p|plantain 230,egg 100,freshch 35,onion 25,oil 8
+PR
+Mofongo|m|p|friedplan 200,pork 60,garlic 6,broth 60,olive 8
+Arroz con gandules|m|r|rice 200,pigeonp 80,pepper 30,pork 30,olive 10
+BS
+Cracked conch|m|p|conch 120,flour 20,oil 14,fries 120,lemon 10
+Peas and rice with grouper|m|p|rice 170,pigeonp 60,fish 130,tomato 30
+BB
+Cou-cou and flying fish|m|p|polenta 230,okra 40,fish 130,tomsauce 50,butter 8
+Macaroni pie|m|s|pasta 180,cheese 50,egg 25,milk 50
+TT
+Doubles|bs|w|roti 90,chickpea 110,cucumber 25,chilli 4,oil 8
+Pelau|m|r|rice 200,chicken 90,pigeonp 60,cocomilk 30,carrot 30,sugar 6
+Callaloo with crab|m|b|tarol 150,okra 50,crab 50,cocomilk 60,rice 130
+GD
+Oil down|m|b|breadfruit 180,cocomilk 80,tarol 80,chicken 60,carrot 30
+Nutmeg porridge|b|b|oats 230,milk 80,honey 8
+LC
+Green fig and saltfish|bm|p|banana 220,driedfish 35,pepper 30,onion 25,oil 8
+Bouyon|m|b|beef 70,yam 80,plantain 60,spinach 50,broth 220
+VC
+Roasted breadfruit and fried fish|m|p|breadfruit 200,friedfish 120,tomato 40
+Ducana|s|s|sweetpot 100,coconut 20,flour 25,sugar 10
+DM
+Callaloo soup|m|b|tarol 160,yam 60,cocomilk 60,broth 180
+Smoked herring and bakes|b|p|driedfish 30,pastry 80,tomato 40,onion 20
+AG
+Fungee and pepperpot|m|p|polenta 230,spinach 80,beef 60,okra 30,peas 30
+Seasoned rice|m|r|rice 210,pigeonp 60,chicken 60,pepper 30,oil 8
+KN
+Stewed saltfish with dumplings|bm|p|driedfish 35,tomato 60,plantain 100,flour 45,coconut 12
+Goat water|m|b|goat 120,broth 250,breadfruit 80,onion 20
+AW
+Keshi yena|m|s|cheese 80,chicken 100,olives 12,raisins 10,pepper 30
+Pan bati with fish|m|p|pancake 110,fish 130,onion 30
+CW
+Stoba with funchi|m|p|beef 110,papaya 60,polenta 210
+Keshi yena, Curacao style|m|s|cheese 70,chicken 100,tomsauce 30,olives 12
+BM
+Codfish and potatoes|b|p|driedfish 40,potato 180,egg 50,banana 80,avocado 40
+Fish chowder|m|b|fish 90,tomsauce 60,potato 60,carrot 40,broth 220
+GP
+Colombo chicken|m|b|chicken 120,curry 50,potato 80,eggplant 50,rice 150
+Accras|s|d|driedfish 20,flour 40,oil 12,herbs 5
+MQ
+Creole fish court-bouillon|m|b|fish 140,tomsauce 70,rice 170,lemon 10
+GY
+Pepperpot with bread|bm|b|beef 120,gravy 80,bread 80,chilli 5
+Cook-up rice|m|r|rice 200,cowpea 70,cocomilk 40,chicken 60
+Metemgee|m|b|cassava 100,plantain 80,sweetpot 60,cocomilk 80,fish 60
+SR
+Pom|m|s|taro 170,chicken 100,orange 30,oil 10
+Moksi alesi|m|r|rice 210,beans 60,driedfish 15,chicken 50,cocomilk 30
+GF
+Bouillon d'awara|m|b|palmoil 14,fish 70,cabbage 60,spinach 50,rice 150
+BR
+Feijoada|m|p|blackb 170,pork 60,sausagep 30,rice 150,kale 60,orange 50
+Rice, beans and grilled chicken|m|p|rice 170,beans 120,breast 110,lettuce 40,tomato 40
+Moqueca|m|b|fish 130,cocomilk 80,pepper 50,tomato 50,palmoil 8,rice 160
+Pao de queijo|bs|p|starch 45,cheese 30,egg 15,milk 20,oil 8
+Acai bowl|bs|b|berries 160,banana 70,oatsdry 25,honey 12
+Tapioca crepe with cheese|b|w|cassavabread 80,freshch 45,tomato 30
+AR
+Asado with salad|m|p|steak 150,sausagep 50,lettuce 50,tomato 60,bread 40
+Beef empanadas|ms|d|pastry 110,mince 80,egg 25,onion 30,olives 8
+Milanesa with mash|m|p|beef 120,flour 20,oil 14,mash 180,lemon 10
+Locro|m|b|hominy 140,whiteb 60,pumpkin 70,pork 50,sausagep 30
+UY
+Chivito|m|w|bun 80,steak 90,ham 20,mozz 25,egg 50,tomato 30,mayo 10
+Torta frita with mate|bs|p|pastry 80,matev 240
+PY
+Sopa paraguaya|bms|s|polenta 130,cheese 45,egg 25,onion 30,milk 40
+Bori bori|m|b|chicken 90,polenta 70,cheese 20,broth 280,carrot 30
+CL
+Pastel de choclo|m|s|corn 170,mince 80,chicken 40,egg 25,olives 8,raisins 8
+Cazuela|m|b|chicken 110,potato 90,pumpkin 60,corn 50,rice 30,broth 250
+Completo|ms|w|bun 70,sausagep 60,avocado 60,tomato 40,mayo 14
+BO
+Saltenas|bs|d|pastry 90,chicken 60,potato 40,peas 15,egg 15
+Sopa de mani|m|b|pbutter 30,beef 50,potato 70,pasta 30,broth 220
+Quinoa stew|m|b|quinoa 180,potato 60,cheese 25,tomato 40,peas 30
+PE
+Ceviche|m|r|fish 150,lemon 40,onion 40,sweetpot 80,corn 50,chilli 5
+Lomo saltado|m|r|beef 110,fries 100,tomato 60,onion 50,rice 140,soysauce 10
+Aji de gallina|m|p|chicken 110,cream 25,bread 25,walnut 10,rice 160,potato 60
+Causa|ms|s|potato 200,tuna 60,avocado 50,mayo 12,lemon 10
+Quinoa soup|m|b|quinoa 130,carrot 40,potato 50,freshch 25,broth 230
+EC
+Encebollado|bm|b|tuna 110,cassava 110,onion 40,tomato 40,broth 250
+Llapingachos|bm|f|potato 200,cheese 35,egg 50,avocado 40,pbutter 12
+Encocado|m|b|shrimp 120,cocomilk 80,rice 180,friedplan 50
+CO
+Bandeja paisa|m|p|beans 130,rice 130,mince 70,egg 50,friedplan 70,arepa 50,avocado 50
+Ajiaco|m|b|chicken 100,potato 180,corn 70,cream 15,avocado 40,broth 200
+Arepa with cheese|bs|w|arepa 120,freshch 50,butter 6
+Sancocho de gallina|m|b|chicken 110,cassava 80,plantain 70,corn 50,broth 280
+VE
+Pabellon criollo|m|p|beef 100,blackb 100,rice 150,friedplan 80,freshch 15
+Arepa reina pepiada|bms|w|arepa 120,chicken 70,avocado 50,mayo 10
+Hallaca|m|p|maizemeal 190,beef 50,chicken 30,olives 10,raisins 8,oil 10
+AU
+Meat pie|m|d|pastry 90,mince 90,gravy 50
+Barramundi with salad|m|p|fish 150,lettuce 50,tomato 50,cucumber 40,olive 10,potato 100
+Avocado toast with egg|b|p|wwbread 70,avocado 70,egg 50,tomato 40,feta 15
+Lamb roast with vegetables|m|p|lamb 110,potato 130,pumpkin 80,peas 50,gravy 40
+Lamington|s|s|cake 60,choc 15,coconut 8
+NZ
+Hangi|m|p|lamb 80,chicken 50,sweetpot 120,potato 80,pumpkin 70,cabbage 40
+Green mussels with bread|m|p|mussel 160,bread 60,butter 10,lemon 10
+Pavlova with fruit|s|s|sugar 35,cream 30,strawberry 60,passionf 15
+Weet and fruit bowl|b|b|oatsdry 45,milk 180,banana 80,peach 60
+PG
+Mumu|m|p|pork 90,sweetpot 130,taro 70,spinach 60,cocomilk 50
+Sago with fish|m|p|starch 60,fish 120,cocomilk 40,spinach 50
+FJ
+Kokoda|m|r|fish 140,cocomilk 80,lemon 25,tomato 40,cucumber 40
+Lovo plate|m|p|chicken 100,taro 120,cassava 80,tarol 60,cocomilk 30
+Fijian fish curry with roti|m|p|fish 120,curry 70,roti 90
+SB
+Fish with sweet potato|m|p|fish 130,sweetpot 190,cocomilk 40,spinach 60
+Cassava pudding|s|s|cassava 130,cocomilk 40,banana 30
+VU
+Laplap|m|s|yam 180,cocomilk 60,chicken 70,spinach 40
+Simboro|m|p|taro 170,cocomilk 60,tarol 50
+NC
+Bougna|m|p|yam 100,taro 80,sweetpot 70,chicken 90,cocomilk 60
+WS
+Palusami|m|b|tarol 150,cocomilk 90,onion 30,taro 130
+Sapasui|m|n|glassn 200,beef 70,soysauce 14,onion 30,carrot 30
+Oka|m|r|fish 140,cocomilk 80,lemon 20,cucumber 40,tomato 40
+TO
+Lu sipi|m|b|lamb 100,tarol 100,cocomilk 80,taro 130
+Ota ika|m|r|fish 140,cocomilk 80,lemon 20,tomato 40,cucumber 40
+KI
+Palu sami with rice|m|p|tarol 120,cocomilk 80,rice 180
+Fish with breadfruit|m|p|fish 140,breadfruit 190,coconut 15
+TV
+Tuna with coconut and pulaka|m|p|tuna 130,taro 170,cocomilk 50
+Coconut banana|s|b|banana 130,cocomilk 60
+NR
+Coconut-crusted fish|m|p|friedfish 130,coconut 15,rice 180,lemon 10
+Fried rice, island style|m|r|rice 220,egg 50,ham 25,peas 30,oil 10
+MH
+Coconut fish with rice|m|p|fish 130,cocomilk 60,rice 190
+Breadfruit with coconut cream|s|b|breadfruit 180,cocomilk 60
+FM
+Fish with taro and banana|m|p|fish 130,taro 130,banana 70
+Coconut rice with tuna|m|p|rice 190,cocomilk 40,tuna 110
+PW
+Taro leaf soup|m|b|tarol 150,cocomilk 80,crab 50,broth 120
+Grilled reef fish|m|p|fish 150,taro 150,papaya 60
+PF
+Poisson cru|m|r|tuna 140,cocomilk 80,lemon 25,cucumber 50,tomato 40,rice 130
+Poulet fafa|m|b|chicken 110,tarol 110,cocomilk 80,rice 140
+CK
+Ika mata|m|r|fish 140,cocomilk 80,lemon 20,cucumber 40,pepper 30
+Rukau|m|b|tarol 160,cocomilk 80,sweetpot 120
+GU
+Red rice with barbecue chicken|m|p|basmati 210,chicken 130,cucumber 50
+Kelaguen|m|r|breast 120,coconut 20,lemon 25,onion 25,tortillaw 45
+WW
+Fruit salad|bsd|b|watermelon 80,pineapple 60,apple 50,grapes 40,orange 50
+Guava with a little salt|s|p|guava 120
+Watermelon|s|p|watermelon 280
+Yoghurt with cherries|bs|b|yoghurt 170,cherry 70,almond 10
+Mixed salad with beans|m|r|lettuce 80,tomato 80,cucumber 60,beans 100,corn 40,olive 12
+Lentil and vegetable soup|m|b|lentil 160,carrot 50,potato 60,tomsauce 60,broth 180
+Chicken, rice and vegetables|m|p|breast 120,rice 180,broccoli 90,carrot 50,olive 6
+Baked fish and potatoes|m|p|fish 150,potato 180,gbeans 80,olive 10,lemon 10
+Tuna sandwich|m|w|wwbread 70,tuna 70,mayo 10,lettuce 20,cucumber 30
+Tuna pasta|m|n|pasta 220,tuna 80,tomsauce 90,corn 30,olive 6
+Vegetable omelette|bm|f|egg 110,tomato 40,onion 20,mushroom 30,oil 6,bread 40
+Tofu and vegetable stir-fry|m|r|tofu 150,broccoli 80,pepper 50,carrot 40,rice 170,soysauce 12,oil 8
+Chickpea salad|m|r|chickpea 150,cucumber 70,tomato 70,onion 20,olive 12,lemon 10
+Rice and beans|m|p|rice 180,beans 150,onion 20,tomato 40,oil 8
+Bean burrito|m|w|tortillaw 70,beans 110,rice 60,cheese 20,lettuce 20,tomato 30
+Baked sweet potato with chickpeas|m|p|sweetpot 220,chickpea 100,yoghurt 50,spinach 40
+Boiled eggs and toast|b|p|egg 100,wwbread 64,tomato 60
+Yoghurt, fruit and oats|b|b|yoghurt 180,berries 60,banana 60,oatsdry 25,honey 8
+Overnight oats|b|b|oatsdry 50,milk 150,chia 10,strawberry 70
+Cereal with milk|b|b|oatsdry 40,milk 200,banana 80
+Fruit salad|bs|r|apple 60,orange 60,banana 50,grapes 50,melon 60
+Banana smoothie|bs|c|banana 110,milk 200,oatsdry 15,honey 6
+Green smoothie|bs|c|spinach 40,banana 90,apple 70,water 150
+Hummus and vegetables|s|b|hummus 70,carrot 60,cucumber 60,pepper 40
+Nuts and dried fruit|s|b|almond 15,walnut 10,raisins 20
+Apple with peanut butter|s|p|apple 150,pbutter 20
+Cheese and crackers|s|p|cheese 30,cookie 25,grapes 60
+Glass of milk|sd|c|milk 244
+Milk tea|sd|c|tea 180,milk 60,sugar 8
+Black coffee|sd|c|coffee 240
+Fresh juice|sd|c|juice 240
+Hot chocolate|sd|c|milk 220,cocoa 8,sugar 14
+Dark chocolate|s|p|choc 20
+Ice cream|s|s|icecream 100
+Rice pudding|s|b|rice 120,milk 130,sugar 14,raisins 10

@@ -34,7 +34,7 @@ ZONES = [
 
 
 def get(url):
-    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Qawmah timetable check)'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Spoonrise timetable check)'})
     with urllib.request.urlopen(request, timeout=60) as answer:
         return answer.read()
 

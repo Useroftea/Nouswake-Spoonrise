@@ -39,20 +39,23 @@ public final class Alerts extends BroadcastReceiver {
         NotificationManager m=c.getSystemService(NotificationManager.class);
         String kind=a.optString("kind");
         channels(m);
+        if(!"day".equals(kind))prayers(m);
         PendingIntent open=PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         m.notify("day".equals(kind)?2:1,new Notification.Builder(c,kind).setSmallIcon(R.drawable.mono).setColor(c.getColor(R.color.icon))
             .setContentTitle(a.optString("title")).setContentText(a.optString("text")).setStyle(new Notification.BigTextStyle().bigText(a.optString("text")))
             .setCategory("day".equals(kind)?Notification.CATEGORY_REMINDER:Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
             .setWhen(a.optLong("at")).setShowWhen(true).setTimeoutAfter(45*60_000).setAutoCancel(true).setContentIntent(open).build());
     }
-    /** One channel per kind, so people can choose the sound of each in the phone's settings. */
-    static void channels(NotificationManager m){
-        String[][] all={{"azan","Azan times"},{"iqama","Before iqama"},{"day","Workout, study and bedtime"}};
-        for(String[] k:all){
-            NotificationChannel ch=new NotificationChannel(k[0],k[1],"day".equals(k[0])?NotificationManager.IMPORTANCE_DEFAULT:NotificationManager.IMPORTANCE_HIGH);
-            ch.enableVibration(true);
-            m.createNotificationChannel(ch);
-        }
+    /** One channel per kind, so people can choose the sound of each. Prayer channels appear only for those who use them. */
+    static void channels(NotificationManager m){channel(m,"day","Meals, water and bedtime",NotificationManager.IMPORTANCE_DEFAULT);}
+    private static void prayers(NotificationManager m){
+        channel(m,"azan","Prayer times",NotificationManager.IMPORTANCE_HIGH);
+        channel(m,"iqama","Before iqama",NotificationManager.IMPORTANCE_HIGH);
+    }
+    private static void channel(NotificationManager m,String id,String name,int level){
+        NotificationChannel ch=new NotificationChannel(id,name,level);
+        ch.enableVibration(true);
+        m.createNotificationChannel(ch);
     }
     static void next(Context c){
         AlarmManager am=c.getSystemService(AlarmManager.class);

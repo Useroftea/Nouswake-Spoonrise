@@ -1,9 +1,9 @@
 <resources>
-    <string name="app">Qawmah</string>
-    <color name="icon">#101A44</color>
-    <color name="paper">#EDF2F5</color>
-    <style name="Qawmah" parent="android:style/Theme.Material.Light.NoActionBar">
+    <string name="app">Spoonrise</string>
+    <color name="icon">#0F5A3E</color>
+    <color name="paper">#F1F6F2</color>
+    <style name="Spoonrise" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/icon</item>
-        <item name="android:colorAccent">#0A6786</item>
+        <item name="android:colorAccent">#17734F</item>
     </style>
 </resources>

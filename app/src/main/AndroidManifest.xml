@@ -1,16 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.VIBRATE"/>
-    <!-- only to ask GitHub for a newer prayer timetable -->
+    <!-- only to ask GitHub for a newer version and prayer timetable -->
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- alerts at the exact azan and iqama time, also after the phone restarts -->
+    <!-- reminders at the exact meal and prayer time, also after the phone restarts -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false"/>
-    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
     <application android:label="@string/app" android:icon="@mipmap/icon" android:roundIcon="@mipmap/icon"
-        android:theme="@style/Qawmah" android:allowBackup="true" android:supportsRtl="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true">
+        android:theme="@style/Spoonrise" android:allowBackup="true" android:supportsRtl="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
             <intent-filter>

@@ -18,7 +18,7 @@ const Sync=(()=>{
   function take(snap){
     let news=false;
     for(const d of snap.docs){const v=d.data(),k=d.id;if(!v||!v.data||typeof v.at!=='number'||!/^(main|d-\d{4}-\d\d-\d\d)$/.test(k))continue;
-      if(v.at>(at[k]||0)){const c=JSON.parse(JSON.stringify(v.data));if(k==='main'){const {days,times}=S;S=Object.assign(FRESH(),c,{days,times});}else S.days[k.slice(2)]=c;at[k]=v.at;seen[k]=JSON.stringify(k==='main'?main():c);dirty.delete(k);news=true;}
+      if(v.at>(at[k]||0)){const c=JSON.parse(JSON.stringify(v.data));if(k==='main'){const {days,times}=S;S=Object.assign(fill(c),{days,times});}else S.days[k.slice(2)]=c;at[k]=v.at;seen[k]=JSON.stringify(k==='main'?main():c);dirty.delete(k);news=true;}
       else if(v.at===at[k])dirty.delete(k);}
     if(news){keep();try{localStorage.setItem('qawmah',JSON.stringify(S));}catch(e){}if(window.arrived)arrived();}
     if(!snap.metadata.fromCache){ready=true;if(!dirty.size)state='saved';push();}
