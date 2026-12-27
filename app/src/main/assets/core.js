@@ -7,7 +7,7 @@ const keyOf=d=>d.toISOString().slice(0,10);
 const today=()=>keyOf(slNow());
 const addDays=(key,n)=>keyOf(new Date(Date.parse(key)+n*864e5));
 const dow=key=>new Date(key).getUTCDay();
-const nowMin=()=>{const d=slNow();return d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;};
+var nowMin=()=>{const d=slNow();return d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;};
 const stamp=(key,min)=>Date.parse(key)+min*60000-SL;             // a real moment, for alerts
 const clock=min=>{min=Math.round(min+1440)%1440;const h=Math.floor(min/60);return `${h%12||12}:${String(min%60).padStart(2,'0')}`;};
 const ampm=min=>(Math.round(min+1440)%1440)<720?'am':'pm';
@@ -17,12 +17,12 @@ const toHM=min=>{min=(Math.round(min)+1440)%1440;return String(Math.floor(min/60
 const dateText=(key,o={weekday:'long',day:'numeric',month:'long'})=>new Intl.DateTimeFormat('en-GB',{...o,timeZone:'UTC'}).format(new Date(key));
 
 /* ---------- saved data ---------- */
-const FRESH=()=>({v:1,start:null,zone:'01',asr:'shafi',hijri:-1,theme:'auto',water:10,newWords:10,bed:'21:45',
+const FRESH=()=>({v:1,start:null,zone:'01',asr:'shafi',hijri:-1,theme:'auto',water:10,sound:true,newWords:10,bed:'21:45',
   iqama:{fajr:20,dhuhr:15,jumuah:30,asr:15,maghrib:7,isha:15},  // a number = minutes after azan, 'HH:MM' = fixed time
   alerts:{azan:true,iqama:true,before:5,day:true},
   days:{},srs:{},lessons:{},mine:[],sentences:[],shop:{},plan:{},times:null});
 let S=(()=>{try{return Object.assign(FRESH(),JSON.parse(localStorage.getItem('qawmah')||'{}'));}catch(e){return FRESH();}})();
-const save=()=>{try{localStorage.setItem('qawmah',JSON.stringify(S));}catch(e){}};
+const save=()=>{try{localStorage.setItem('qawmah',JSON.stringify(S));}catch(e){}if(window.Sync)Sync.changed();};
 const day=key=>S.days[key]||{};                                 // reading
 const edit=(key=today())=>S.days[key]||(S.days[key]={});         // writing; call save() after
 
@@ -91,13 +91,15 @@ function blocks(key=today()){
 /* ---------- scores ---------- */
 const waterGoal=()=>S.water;
 function sleepHours(d){if(!d.bed||!d.up)return 0;return ((toMin(d.up)-toMin(d.bed)+1440)%1440)/60;}
+/* parts of the day that are finished somewhere else in the app */
+const MEAL_OF={bfast:0,lunch:1,snack:2,dinner:3};
+function isDone(b,key=today()){const d=day(key),s=(d.salah||{})[b.pray];return b.pray?!!s&&s!=='missed':b.id==='move'?moved(key):b.id in MEAL_OF?!!(d.ate||{})[MEAL_OF[b.id]]:b.id==='wake'?!!(d.up||(d.done||{}).wake):!!(d.done||{})[b.id];}
 function moved(key){const d=day(key),w=workout(key);return !!(d.trained||d.walked||(d.done&&d.done.move));}
 function scores(key=today()){
   const d=day(key),w=workout(key),s=d.salah||{},r={};
   r.salah=PRAYERS.reduce((n,p)=>n+({jamaah:1,alone:1,late:.5}[s[p]]||0),0)/5;
   if(w.ex.length||w.walk)r.body=moved(key)?1:0;
   r.food=Math.min(1,Object.values(d.ate||{}).filter(Boolean).length/4);
-  r.learn=Math.min(1,(d.cards||0)/Math.max(5,S.newWords)*.7+((d.done&&(d.done.code||d.done.arabic))||d.lesson?.3:0));
   r.care=Math.min(1,sleepHours(d)/7)*.5+Math.min(1,(d.water||0)/waterGoal())*.5;
   return r;
 }

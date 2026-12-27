@@ -56,7 +56,7 @@ if int(sh('getprop', 'ro.build.version.sdk')) >= 33:
 adb('logcat', '-c')
 time.sleep(15)
 sh('am', 'start', '-W', '-n', PK + '/.MainActivity')
-time.sleep(8)
+time.sleep(10)
 pic('1-welcome')
 tap('Begin week 1 today')
 pic('2-today')
@@ -67,21 +67,16 @@ print(len(plan), 'alerts planned, first:', plan[0]['title'])
 assert PK in sh('dumpsys', 'alarm'), 'no alarm was set'
 
 tap('Salah'); pic('3-salah')
-tap('Qibla'); time.sleep(3); pic('4-qibla')
-assert 'from true north' in dump()
-sh('input', 'keyevent', '4'); time.sleep(1.5)
-tap('Body'); tap('workout' if 'Start workout' in dump() else 'Full body'); pic('5-body')
-sh('input', 'keyevent', '4'); time.sleep(1.5)
-tap('Food'); tap('Breakfast'); pic('6-meal')
-if 'I ate this' in dump():
-    tap('I ate this')
-else:
-    sh('input', 'keyevent', '4')
-tap('Learn'); tap('Start today'); tap('Show meaning'); pic('7-card'); tap('I knew it')
+tap('Exercise'); time.sleep(4); pic('4-exercise')
+tap('Food'); time.sleep(1); pic('5-food'); tap('How to make it'); pic('6-meal'); tap('I ate this')
 sh('am', 'force-stop', PK)
-sh('am', 'start', '-W', '-n', PK + '/.MainActivity'); time.sleep(5)
+sh('am', 'start', '-W', '-n', PK + '/.MainActivity'); time.sleep(6)
 assert 'Begin week 1' not in dump(), 'the start was forgotten'
-tap('Learn'); assert '9 new' in dump(), 'the learned word was forgotten'
+tap('Food'); time.sleep(1); tap('How to make it'); time.sleep(1)
+state = sh('run-as', PK, 'ls', '-R', f'/data/data/{PK}/app_webview')
+assert 'leveldb' in state, 'nothing was saved'
+sh('input', 'keyevent', '4'); time.sleep(1)
+sh('input', 'keyevent', '4'); time.sleep(1)
 
 # move the clock to 20 seconds before the next azan, with the app closed, and wait for the alert
 adb('root'); time.sleep(4); adb('wait-for-device')

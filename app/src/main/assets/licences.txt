@@ -1,3 +1,4 @@
 Anek Latin, by Ek Type, and Scheherazade New, by SIL International: SIL Open Font License 1.1, https://openfontlicense.org
 Lucide icons: ISC License, copyright Lucide Contributors. Permission to use, copy, modify and distribute this software for any purpose with or without fee is granted, provided that the copyright notice and this permission notice appear in all copies. The software is provided "as is", without warranty of any kind.
 Prayer times: All Ceylon Jamiyyathul Ulama, https://www.acju.lk/prayer-times/
+three.js r160: MIT License, copyright 2010-2023 three.js authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software to deal in it without restriction, provided that this copyright notice and permission notice are included. The software is provided "as is", without warranty of any kind.

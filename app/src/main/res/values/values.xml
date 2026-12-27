@@ -1,6 +1,6 @@
 <resources>
     <string name="app">Qawmah</string>
-    <color name="icon">#141D4A</color>
+    <color name="icon">#101A44</color>
     <color name="paper">#EDF2F5</color>
     <style name="Qawmah" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/icon</item>
