@@ -60,9 +60,15 @@ def download():
     page = get(PAGE).decode('utf-8', 'replace')
     links = {}
     for url in re.findall(r'https?://[^\s"\'<>]+?\.pdf', page):
-        m = re.search(r'/(\d\d)\.-[A-Za-z-]+?-(\d{1,2})\.pdf$', url)
-        if m:
-            links[m[1], int(m[2])] = url
+        name = url.rsplit('/', 1)[-1]
+        # "01.-Colombo-12.pdf" or "03.-…_12_001.pdf"; the Ramadan tables are something else
+        m = re.match(r'(\d\d)\.-', name)
+        n = re.search(r'_(\d\d)_\d{3}\.pdf$', name) or re.search(r'-(\d{1,2})\.pdf$', name)
+        if m and n and 'ramad' not in name.lower() and 1 <= int(n[1]) <= 12:
+            links[m[1], int(n[1])] = url
+    missing = [f'{z[1]}, month {m}' for z in ZONES for m in range(1, 13) if (z[0], m) not in links]
+    if missing:
+        sys.exit('ACJU page has no table for: ' + '; '.join(missing[:20]))
     zones = []
     for id_, name, districts, lat, lon in ZONES:
         days = []

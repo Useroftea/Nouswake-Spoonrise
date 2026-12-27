@@ -117,8 +117,9 @@ const Coach=(()=>{
     for(const k of ['az','el'])if(cur['to_'+k]!=null){cur[k]+=(cur['to_'+k]-cur[k])*Math.min(1,dt/160);}
     const g=.55+.6*Math.sin(Math.min(1,cur.f)*Math.PI*.5);for(const k in body.glow)for(const m of body.glow[k])if(m.visible)m.material.emissiveIntensity=g;
     size();view(cur);R.render(scene,cam);if(cur.tick)cur.tick(cur.f,cur.t);
-    if(!document.hidden)raf=requestAnimationFrame(frame);
+    if(!document.hidden&&(cur.play||cur.drag||performance.now()<cur.until||!matchMedia('(prefers-reduced-motion: reduce)').matches))raf=requestAnimationFrame(frame);
   }
+  const stir=()=>{if(cur){cur.until=performance.now()+1500;if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}};
   function size(){
     const w=box.clientWidth,h=box.clientHeight,r=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
     if(cur.w!==w||cur.h!==h){cur.w=w;cur.h=h;R.setPixelRatio(r);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const F=frameFor(cur.fig),k=Math.tan(15*Math.PI/180)*2;cur.dist=Math.max(F.h/k*1.12,F.w/(k*w/h)*1.12)+1.35;cur.look=F.look;}
@@ -132,13 +133,13 @@ const Coach=(()=>{
     if(!el.isConnected)return;
     const same=cur&&cur.id===id&&cur.mode===o.mode;box=el;el.textContent='';el.append(R.domElement);
     if(!same){cur={id,fig:fig(id),mode:o.mode,t:0,f:0,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,az:.5,el:.2,home:.5,spin:1,goal:null};props(cur.fig);light(id);}
-    cur.w=0;cur.tick=o.tick;if(o.drag)drag();last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
+    cur.w=0;cur.tick=o.tick;if(o.drag)drag();stir();
   }
   function drag(){
     const c=R.domElement;let p=null;c.style.touchAction='pan-y';
-    c.onpointerdown=e=>{p=[e.clientX,e.clientY,cur.az,cur.el];cur.drag=true;cur.to_az=cur.to_el=null;try{c.setPointerCapture(e.pointerId);}catch(_){}};
+    c.onpointerdown=e=>{p=[e.clientX,e.clientY,cur.az,cur.el];cur.drag=true;stir();cur.to_az=cur.to_el=null;try{c.setPointerCapture(e.pointerId);}catch(_){}};
     c.onpointermove=e=>{if(!p)return;cur.az=p[2]-(e.clientX-p[0])*.011;cur.el=Math.max(-.05,Math.min(1.35,p[3]+(e.clientY-p[1])*.008));};
-    c.onpointerup=c.onpointercancel=()=>{p=null;cur.home=cur.az;cur.spin=0;};
+    c.onpointerup=c.onpointercancel=()=>{p=null;cur.drag=false;cur.home=cur.az;cur.spin=0;};
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur&&box&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}});
   /* small still pictures for lists, made once */
@@ -154,6 +155,6 @@ const Coach=(()=>{
     document.querySelectorAll('img[data-shot]').forEach(i=>{if(shots[i.dataset.shot]&&!i.src)i.src=shots[i.dataset.shot];});
   }
   return {show,thumbs,shots,beat,wave,get now(){return cur;},
-    set(o){if(cur)Object.assign(cur,o);},turn(az,el){if(cur){cur.spin=0;cur.to_az=az;cur.to_el=el;cur.home=az;}},
+    set(o){if(cur){Object.assign(cur,o);stir();}},turn(az,el){if(cur){cur.spin=0;cur.to_az=az;cur.to_el=el;cur.home=az;stir();}},
     still(id,f,az,el,w,h){props(fig(id));light(id);pose(fig(id),f);const F=frameFor(fig(id)),k=Math.tan(15*Math.PI/180)*2;R.setPixelRatio(1);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();view({az,el,look:F.look,dist:Math.max(F.h/k*1.12,F.w/(k*w/h)*1.02)+1});R.render(scene,cam);return R.domElement.toDataURL();}};
 })();

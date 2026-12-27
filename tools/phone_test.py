@@ -23,7 +23,11 @@ def pic(name):
 
 
 def dump():
-    adb('shell', 'uiautomator', 'dump', '/sdcard/u.xml')
+    for _ in range(5):  # a screen that moves can refuse to be read; try again
+        sh('rm', '-f', '/sdcard/u.xml')
+        if 'dumped' in sh('uiautomator', 'dump', '/sdcard/u.xml', '2>&1'):
+            break
+        time.sleep(1)
     return unescape(adb('exec-out', 'cat', '/sdcard/u.xml').decode('utf8', 'replace'))
 
 
@@ -53,6 +57,8 @@ def alerts():
 print(adb('install', '-r', APK).decode())
 if int(sh('getprop', 'ro.build.version.sdk')) >= 33:
     sh('pm', 'grant', PK, 'android.permission.POST_NOTIFICATIONS')
+for scale in ('animator_duration_scale', 'transition_animation_scale', 'window_animation_scale'):
+    sh('settings', 'put', 'global', scale, '0')  # reduced motion, so the screens hold still to be read
 adb('logcat', '-c')
 time.sleep(15)
 sh('am', 'start', '-W', '-n', PK + '/.MainActivity')
