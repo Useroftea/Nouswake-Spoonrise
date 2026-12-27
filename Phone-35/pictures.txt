@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+
+435 alerts planned, first: Fajr · 6:25 am
+alert came: Fajr · 6:25 am
+works on the phone
