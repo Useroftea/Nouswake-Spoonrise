@@ -120,13 +120,13 @@ function surprise(){
   add(BASES,150+10*Math.floor(Math.random()*5));add(PROT,90+10*Math.floor(Math.random()*5));add(VEGS,70);add(VEGS,50);if(Math.random()<.6)add(VEGS,40);add(TOPS,15);
   return {n:'',f:pick(ING.get(x[0][0]).shape==='n'?['n','r']:['p','b','r','r']),x,serves:1};
 }
-const shortName=id=>ingr(id).name.split(/,| or /)[0];
+const shortName=id=>{const n=ingr(id).name.split(',')[0],m=n.match(/^(\w+) or \w+ (\w+)$/);return m&&!/^(Spinach|Arepa|Dosa|Pancake)$/.test(m[1])?m[1]+' '+m[2]:n.split(' or ')[0];}; // 'Yellow or spiced rice' is yellow rice
 const autoName=x=>{const l=x.slice().sort((a,b)=>b[1]-a[1]).filter(([id])=>!'OSK'.includes(ingr(id).group)||x.length<3).slice(0,3).map(([id])=>shortName(id).toLowerCase());if(!l.length)return 'My mixture';const s=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0];return s[0].toUpperCase()+s.slice(1);};
 
 /* '2 cups', '3 slices': the unit in the list can already hold a number, such as '6 large' or 'half cup' */
 const unitText=(i,g)=>{
   const m=i.unit.match(/^(half|\d+) ?(.*)$/),q=Math.round(g/i.ug*(m?m[1]==='half'?.5:+m[1]:1)*4)/4,u=m?m[2]:i.unit,w=Math.floor(q),f={0:'',.25:'¼',.5:'½',.75:'¾'}[q-w];
-  return q<.25?'a little':`${w||''}${f} ${q>1&&/^(cup|slice|piece|spoon|glass|bowl|leaf|handful|ladle|stick|ball|disc|ring|wedge|fillet|strip|sheet|cube|scoop|wing|link|patty|bun|square|tablespoon|teaspoon|spoonful)$/.test(u)?u+(/(ss|sh)$/.test(u)?'es':'s'):u}`.trim();
+  return q<.25?'a little':`${w||''}${f} ${q>1&&/^(cup|egg|clove|slice|piece|spoon|glass|bowl|leaf|handful|ladle|stick|ball|disc|ring|wedge|fillet|strip|sheet|cube|scoop|wing|link|patty|bun|square|tablespoon|teaspoon|spoonful)$/.test(u)?u+(/(ss|sh)$/.test(u)?'es':'s'):u}`.trim();
 };
 
 /* ---------- one name for anything that can be eaten: d: dish, i: ingredient, u: food in the table, m: saved mixture, o: own food ---------- */

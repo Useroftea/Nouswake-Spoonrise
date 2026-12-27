@@ -79,8 +79,11 @@ assert PK in sh('dumpsys', 'alarm'), 'no alarm was set'
 
 tap('World', menu=True); time.sleep(2); pic('3-world')
 tap('Mix', menu=True); tap('Surprise me'); time.sleep(1); pic('4-mix')
-for _ in range(3):
-    sh('input', 'swipe', '500', '1500', '500', '500', '300')
+for _ in range(12):
+    sh('input', 'swipe', '500', '1400', '500', '1050', '700'); time.sleep(1)
+    if re.search(r'text="[^"]*I ate this', dump()):
+        break
+sh('input', 'swipe', '500', '1400', '500', '1050', '700')
 time.sleep(1); pic('4-mix-end'); tap('I ate this')
 tap('My food', menu=True); time.sleep(1); pic('5-food')
 assert 'Your plate today' in dump(), 'the mixture was not added'
